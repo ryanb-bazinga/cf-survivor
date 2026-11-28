@@ -3,7 +3,7 @@
  "name": "Survivor 51",
  "subtitle": "Outwit. Outplay. Outlast.",
  "status": "in_progress",
- "generated": "2026-11-19",
+ "generated": "2026-11-28",
  "source_workbook": "Survivor Tracking Season 51.xlsx",
  "tribes": [
   {
@@ -82,10 +82,10 @@
    "hometown": "Rock Rapids, Iowa",
    "residence": "Sioux Falls, S.D.",
    "occupation": "Livestock farmer",
-   "status": "IN",
-   "points": 5.5,
-   "out_episode": null,
-   "out_reason": null,
+   "status": "OUT",
+   "points": 3.5,
+   "out_episode": 10,
+   "out_reason": "Voted Out WITH Idol",
    "winner": false,
    "photo": "assets/img/cast/51/carter-krull.jpg",
    "photo_full": "assets/img/cast/51/full/carter-krull.jpg",
@@ -114,6 +114,11 @@
      "episode": 9,
      "label": "Individual Immunity Win",
      "points": 2
+    },
+    {
+     "episode": 10,
+     "label": "Voted Out WITH Idol",
+     "points": -2
     }
    ],
    "drafted_by": [
@@ -130,7 +135,7 @@
    "residence": "Salt Lake City, Utah",
    "occupation": "Head of HR",
    "status": "IN",
-   "points": 6.5,
+   "points": 8.5,
    "out_episode": null,
    "out_reason": null,
    "winner": false,
@@ -165,6 +170,11 @@
     {
      "episode": 8,
      "label": "Shot in the Dark SUCCESS",
+     "points": 2
+    },
+    {
+     "episode": 10,
+     "label": "Individual Immunity Win",
      "points": 2
     }
    ],
@@ -721,10 +731,10 @@
    "hometown": "Middleway, W.Va.",
    "residence": "Charlestown, W.Va.",
    "occupation": "Farmer",
-   "status": "IN",
+   "status": "OUT",
    "points": 6.0,
-   "out_episode": null,
-   "out_reason": null,
+   "out_episode": 10,
+   "out_reason": "Voted out",
    "winner": false,
    "photo": "assets/img/cast/51/maggie-nestor.jpg",
    "photo_full": "assets/img/cast/51/full/maggie-nestor.jpg",
@@ -775,7 +785,7 @@
    "residence": "New York City, N.Y.",
    "occupation": "Baseball executive",
    "status": "IN",
-   "points": 6.0,
+   "points": 8.0,
    "out_episode": null,
    "out_reason": null,
    "winner": false,
@@ -810,6 +820,11 @@
     {
      "episode": 7,
      "label": "Make Jury",
+     "points": 2
+    },
+    {
+     "episode": 10,
+     "label": "Individual Immunity Win",
      "points": 2
     }
    ],
@@ -864,7 +879,7 @@
     "Mike Pinsky",
     "Kristin Flickinger"
    ],
-   "total": 17.5,
+   "total": 19.5,
    "episodes": {
     "E1": 0,
     "E2": 3.0,
@@ -875,7 +890,7 @@
     "E7": 8,
     "E8": 2,
     "E9": 0,
-    "E10": 0,
+    "E10": 2,
     "E11": 0,
     "E12": 0,
     "E13": 0
@@ -885,40 +900,13 @@
    "movement": 0
   },
   {
-   "name": "Chelsea Whitley",
-   "picks": [
-    "Kristin Flickinger",
-    "Angelica \"Jelly\" Loblack",
-    "Carter Krull"
-   ],
-   "total": 17.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 2.5,
-    "E3": 0.5,
-    "E4": 1.0,
-    "E5": 1.0,
-    "E6": 2.0,
-    "E7": 6,
-    "E8": 2,
-    "E9": 2,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 2,
-   "previous_rank": 4,
-   "movement": 2
-  },
-  {
    "name": "Christiaan VandenHeuvel",
    "picks": [
     "Cristian Chavez",
     "Kristin Flickinger",
     "Lewis Kelly"
    ],
-   "total": 17.0,
+   "total": 19.0,
    "episodes": {
     "E1": 0,
     "E2": 0.5,
@@ -929,7 +917,7 @@
     "E7": 6,
     "E8": 5,
     "E9": 0,
-    "E10": 0,
+    "E10": 2,
     "E11": 0,
     "E12": 0,
     "E13": 0
@@ -937,6 +925,87 @@
    "rank": 2,
    "previous_rank": 2,
    "movement": 0
+  },
+  {
+   "name": "Victoria Langseth",
+   "picks": [
+    "Sharonda Cox",
+    "Kristin Flickinger",
+    "Mike Pinsky"
+   ],
+   "total": 18.5,
+   "episodes": {
+    "E1": 0,
+    "E2": 0.5,
+    "E3": 1.0,
+    "E4": 1.5,
+    "E5": 1.0,
+    "E6": 2.5,
+    "E7": 8,
+    "E8": 2,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 3,
+   "previous_rank": 4,
+   "movement": 1
+  },
+  {
+   "name": "Nick Penko",
+   "picks": [
+    "Mike Pinsky",
+    "Danny \"Kilby\" Kilby",
+    "Sharonda Cox"
+   ],
+   "total": 17.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 1.0,
+    "E3": 0.5,
+    "E4": 1.5,
+    "E5": 0.5,
+    "E6": 1.5,
+    "E7": 8,
+    "E8": 2,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 4,
+   "previous_rank": 6,
+   "movement": 2
+  },
+  {
+   "name": "Ryan Bicker",
+   "picks": [
+    "Mike Pinsky",
+    "An \"Thien An\" Nguyen",
+    "Kristin Flickinger"
+   ],
+   "total": 17.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 1.0,
+    "E3": 0.5,
+    "E4": 1.5,
+    "E5": 1.5,
+    "E6": 2.5,
+    "E7": 8,
+    "E8": 0,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 4,
+   "previous_rank": 6,
+   "movement": 2
   },
   {
    "name": "Howard Newby",
@@ -961,90 +1030,36 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 4,
-   "previous_rank": 7,
-   "movement": 3
+   "rank": 6,
+   "previous_rank": 4,
+   "movement": -2
   },
   {
-   "name": "Victoria Langseth",
+   "name": "Chelsea Whitley",
    "picks": [
-    "Sharonda Cox",
     "Kristin Flickinger",
-    "Mike Pinsky"
+    "Angelica \"Jelly\" Loblack",
+    "Carter Krull"
    ],
-   "total": 16.5,
+   "total": 15.0,
    "episodes": {
     "E1": 0,
-    "E2": 0.5,
-    "E3": 1.0,
-    "E4": 1.5,
+    "E2": 2.5,
+    "E3": 0.5,
+    "E4": 1.0,
     "E5": 1.0,
-    "E6": 2.5,
-    "E7": 8,
+    "E6": 2.0,
+    "E7": 6,
     "E8": 2,
-    "E9": 0,
-    "E10": 0,
+    "E9": 2,
+    "E10": -2,
     "E11": 0,
     "E12": 0,
     "E13": 0
    },
-   "rank": 4,
-   "previous_rank": 3,
-   "movement": -1
-  },
-  {
-   "name": "Nick Penko",
-   "picks": [
-    "Mike Pinsky",
-    "Danny \"Kilby\" Kilby",
-    "Sharonda Cox"
-   ],
-   "total": 15.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 1.0,
-    "E3": 0.5,
-    "E4": 1.5,
-    "E5": 0.5,
-    "E6": 1.5,
-    "E7": 8,
-    "E8": 2,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 6,
-   "previous_rank": 4,
-   "movement": -2
-  },
-  {
-   "name": "Ryan Bicker",
-   "picks": [
-    "Mike Pinsky",
-    "An \"Thien An\" Nguyen",
-    "Kristin Flickinger"
-   ],
-   "total": 15.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 1.0,
-    "E3": 0.5,
-    "E4": 1.5,
-    "E5": 1.5,
-    "E6": 2.5,
-    "E7": 8,
-    "E8": 0,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 6,
-   "previous_rank": 4,
-   "movement": -2
+   "rank": 7,
+   "previous_rank": 2,
+   "movement": -5
   },
   {
    "name": "Taylor McAllister",
@@ -1070,8 +1085,62 @@
     "E13": 0
    },
    "rank": 8,
-   "previous_rank": 7,
-   "movement": -1
+   "previous_rank": 8,
+   "movement": 0
+  },
+  {
+   "name": "Kim Kennedy",
+   "picks": [
+    "Alexis Levine",
+    "Mike Pinsky",
+    "Sharonda Cox"
+   ],
+   "total": 14.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 0.5,
+    "E3": 1.0,
+    "E4": 1.0,
+    "E5": 0.5,
+    "E6": 1.0,
+    "E7": 6,
+    "E8": 2,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 9,
+   "previous_rank": 10,
+   "movement": 1
+  },
+  {
+   "name": "Shauna Stockhaus",
+   "picks": [
+    "Patt Cannaday",
+    "Mike Pinsky",
+    "Kristin Flickinger"
+   ],
+   "total": 13.5,
+   "episodes": {
+    "E1": 0,
+    "E2": 1.0,
+    "E3": 0.5,
+    "E4": 1.0,
+    "E5": 1.0,
+    "E6": 2.0,
+    "E7": 6,
+    "E8": 0,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 10,
+   "previous_rank": 11,
+   "movement": 1
   },
   {
    "name": "Kennedy Bicker",
@@ -1096,90 +1165,9 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 9,
-   "previous_rank": 9,
-   "movement": 0
-  },
-  {
-   "name": "Kim Kennedy",
-   "picks": [
-    "Alexis Levine",
-    "Mike Pinsky",
-    "Sharonda Cox"
-   ],
-   "total": 12.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 0.5,
-    "E3": 1.0,
-    "E4": 1.0,
-    "E5": 0.5,
-    "E6": 1.0,
-    "E7": 6,
-    "E8": 2,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 10,
-   "previous_rank": 10,
-   "movement": 0
-  },
-  {
-   "name": "Shauna Stockhaus",
-   "picks": [
-    "Patt Cannaday",
-    "Mike Pinsky",
-    "Kristin Flickinger"
-   ],
-   "total": 11.5,
-   "episodes": {
-    "E1": 0,
-    "E2": 1.0,
-    "E3": 0.5,
-    "E4": 1.0,
-    "E5": 1.0,
-    "E6": 2.0,
-    "E7": 6,
-    "E8": 0,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
    "rank": 11,
-   "previous_rank": 11,
-   "movement": 0
-  },
-  {
-   "name": "Jackson Bicker",
-   "picks": [
-    "Carter Krull",
-    "Alexis Levine",
-    "Kristin Flickinger"
-   ],
-   "total": 11.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 0,
-    "E3": 1.0,
-    "E4": 1.0,
-    "E5": 1.0,
-    "E6": 2.0,
-    "E7": 4,
-    "E8": 0,
-    "E9": 2,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 12,
-   "previous_rank": 15,
-   "movement": 3
+   "previous_rank": 9,
+   "movement": -2
   },
   {
    "name": "Josh Olsen",
@@ -1188,7 +1176,7 @@
     "Danny \"Kilby\" Kilby",
     "Alexis Levine"
    ],
-   "total": 10.0,
+   "total": 12.0,
    "episodes": {
     "E1": 0,
     "E2": 1.0,
@@ -1199,14 +1187,14 @@
     "E7": 6,
     "E8": 0,
     "E9": 0,
-    "E10": 0,
+    "E10": 2,
     "E11": 0,
     "E12": 0,
     "E13": 0
    },
-   "rank": 13,
-   "previous_rank": 12,
-   "movement": -1
+   "rank": 12,
+   "previous_rank": 13,
+   "movement": 1
   },
   {
    "name": "Julie Olsen",
@@ -1231,9 +1219,9 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 14,
-   "previous_rank": 13,
-   "movement": -1
+   "rank": 13,
+   "previous_rank": 14,
+   "movement": 1
   },
   {
    "name": "Kaitlynn Newby",
@@ -1258,9 +1246,90 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 14,
-   "previous_rank": 13,
-   "movement": -1
+   "rank": 13,
+   "previous_rank": 14,
+   "movement": 1
+  },
+  {
+   "name": "Becky Fitch",
+   "picks": [
+    "Patt Cannaday",
+    "Mike Pinsky",
+    "Alexis Levine"
+   ],
+   "total": 9.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 1.0,
+    "E3": 0.5,
+    "E4": 0.5,
+    "E5": 0.5,
+    "E6": 0.5,
+    "E7": 4,
+    "E8": 0,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 15,
+   "previous_rank": 18,
+   "movement": 3
+  },
+  {
+   "name": "Jackson Bicker",
+   "picks": [
+    "Carter Krull",
+    "Alexis Levine",
+    "Kristin Flickinger"
+   ],
+   "total": 9.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 1.0,
+    "E4": 1.0,
+    "E5": 1.0,
+    "E6": 2.0,
+    "E7": 4,
+    "E8": 0,
+    "E9": 2,
+    "E10": -2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 15,
+   "previous_rank": 12,
+   "movement": -3
+  },
+  {
+   "name": "Matt Langseth",
+   "picks": [
+    "Mike Pinsky",
+    "Ori Jean-Charles",
+    "Patt Cannaday"
+   ],
+   "total": 9.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 1.0,
+    "E3": 0.5,
+    "E4": 0.5,
+    "E5": 0.5,
+    "E6": 0.5,
+    "E7": 4,
+    "E8": 0,
+    "E9": 0,
+    "E10": 2,
+    "E11": 0,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 15,
+   "previous_rank": 18,
+   "movement": 3
   },
   {
    "name": "Erin Gorham",
@@ -1285,9 +1354,9 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 16,
+   "rank": 18,
    "previous_rank": 16,
-   "movement": 0
+   "movement": -2
   },
   {
    "name": "Giselle Davis",
@@ -1312,63 +1381,9 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 17,
+   "rank": 19,
    "previous_rank": 17,
-   "movement": 0
-  },
-  {
-   "name": "Becky Fitch",
-   "picks": [
-    "Patt Cannaday",
-    "Mike Pinsky",
-    "Alexis Levine"
-   ],
-   "total": 7.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 1.0,
-    "E3": 0.5,
-    "E4": 0.5,
-    "E5": 0.5,
-    "E6": 0.5,
-    "E7": 4,
-    "E8": 0,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 18,
-   "previous_rank": 18,
-   "movement": 0
-  },
-  {
-   "name": "Matt Langseth",
-   "picks": [
-    "Mike Pinsky",
-    "Ori Jean-Charles",
-    "Patt Cannaday"
-   ],
-   "total": 7.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 1.0,
-    "E3": 0.5,
-    "E4": 0.5,
-    "E5": 0.5,
-    "E6": 0.5,
-    "E7": 4,
-    "E8": 0,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 18,
-   "previous_rank": 18,
-   "movement": 0
+   "movement": -2
   },
   {
    "name": "Brian Gillen",
@@ -2006,7 +2021,7 @@
   {
    "number": 9,
    "label": "E9",
-   "title": "",
+   "title": "Wilder Than a Cat in a Bathtub",
    "airs": "2026-11-18",
    "counts": true,
    "note": "",
@@ -2022,12 +2037,28 @@
   {
    "number": 10,
    "label": "E10",
-   "title": "",
+   "title": "Sorting Hogs",
    "airs": "2026-11-25",
    "counts": true,
    "note": "",
-   "scored": false,
-   "events": []
+   "scored": true,
+   "events": [
+    {
+     "castaway": "Carter Krull",
+     "label": "Voted Out WITH Idol",
+     "points": -2
+    },
+    {
+     "castaway": "Cristian Chavez",
+     "label": "Individual Immunity Win",
+     "points": 2
+    },
+    {
+     "castaway": "Mike Pinsky",
+     "label": "Individual Immunity Win",
+     "points": 2
+    }
+   ]
   },
   {
    "number": 11,
