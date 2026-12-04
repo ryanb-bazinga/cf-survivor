@@ -3,7 +3,7 @@
  "name": "Survivor 51",
  "subtitle": "Outwit. Outplay. Outlast.",
  "status": "in_progress",
- "generated": "2026-11-28",
+ "generated": "2026-12-04",
  "source_workbook": "Survivor Tracking Season 51.xlsx",
  "tribes": [
   {
@@ -134,10 +134,10 @@
    "hometown": "Salt Lake City, Utah",
    "residence": "Salt Lake City, Utah",
    "occupation": "Head of HR",
-   "status": "IN",
-   "points": 8.5,
-   "out_episode": null,
-   "out_reason": null,
+   "status": "OUT",
+   "points": 6.5,
+   "out_episode": 11,
+   "out_reason": "Voted Out WITH Idol",
    "winner": false,
    "photo": "assets/img/cast/51/cristian-chavez.jpg",
    "photo_full": "assets/img/cast/51/full/cristian-chavez.jpg",
@@ -176,6 +176,11 @@
      "episode": 10,
      "label": "Individual Immunity Win",
      "points": 2
+    },
+    {
+     "episode": 11,
+     "label": "Voted Out WITH Idol",
+     "points": -2
     }
    ],
    "drafted_by": [
@@ -384,7 +389,7 @@
    "residence": "Richmond, Ky.",
    "occupation": "Resident, OBGYN",
    "status": "IN",
-   "points": 5.5,
+   "points": 8.5,
    "out_episode": null,
    "out_reason": null,
    "winner": false,
@@ -415,6 +420,16 @@
      "episode": 8,
      "label": "Individual Immunity Win",
      "points": 2
+    },
+    {
+     "episode": 11,
+     "label": "Individual Immunity Win",
+     "points": 2
+    },
+    {
+     "episode": 11,
+     "label": "Win Advantage",
+     "points": 1
     }
    ],
    "drafted_by": [
@@ -873,6 +888,60 @@
  ],
  "players": [
   {
+   "name": "Victoria Langseth",
+   "picks": [
+    "Sharonda Cox",
+    "Kristin Flickinger",
+    "Mike Pinsky"
+   ],
+   "total": 21.5,
+   "episodes": {
+    "E1": 0,
+    "E2": 0.5,
+    "E3": 1.0,
+    "E4": 1.5,
+    "E5": 1.0,
+    "E6": 2.5,
+    "E7": 8,
+    "E8": 2,
+    "E9": 0,
+    "E10": 2,
+    "E11": 3,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 1,
+   "previous_rank": 3,
+   "movement": 2
+  },
+  {
+   "name": "Nick Penko",
+   "picks": [
+    "Mike Pinsky",
+    "Danny \"Kilby\" Kilby",
+    "Sharonda Cox"
+   ],
+   "total": 20.0,
+   "episodes": {
+    "E1": 0,
+    "E2": 1.0,
+    "E3": 0.5,
+    "E4": 1.5,
+    "E5": 0.5,
+    "E6": 1.5,
+    "E7": 8,
+    "E8": 2,
+    "E9": 0,
+    "E10": 2,
+    "E11": 3,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 2,
+   "previous_rank": 4,
+   "movement": 2
+  },
+  {
    "name": "Kelli Hoff",
    "picks": [
     "Angelica \"Jelly\" Loblack",
@@ -895,9 +964,36 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 1,
+   "rank": 3,
    "previous_rank": 1,
-   "movement": 0
+   "movement": -2
+  },
+  {
+   "name": "Taylor McAllister",
+   "picks": [
+    "Sharonda Cox",
+    "Lewis Kelly",
+    "Eric Macksoud"
+   ],
+   "total": 17.5,
+   "episodes": {
+    "E1": 0,
+    "E2": 0.5,
+    "E3": 1.0,
+    "E4": 1.5,
+    "E5": 0,
+    "E6": 1.5,
+    "E7": 6,
+    "E8": 4,
+    "E9": 0,
+    "E10": 0,
+    "E11": 3,
+    "E12": 0,
+    "E13": 0
+   },
+   "rank": 4,
+   "previous_rank": 8,
+   "movement": 4
   },
   {
    "name": "Christiaan VandenHeuvel",
@@ -906,7 +1002,7 @@
     "Kristin Flickinger",
     "Lewis Kelly"
    ],
-   "total": 19.0,
+   "total": 17.0,
    "episodes": {
     "E1": 0,
     "E2": 0.5,
@@ -918,67 +1014,40 @@
     "E8": 5,
     "E9": 0,
     "E10": 2,
-    "E11": 0,
+    "E11": -2,
     "E12": 0,
     "E13": 0
    },
-   "rank": 2,
+   "rank": 5,
    "previous_rank": 2,
-   "movement": 0
+   "movement": -3
   },
   {
-   "name": "Victoria Langseth",
+   "name": "Kim Kennedy",
    "picks": [
-    "Sharonda Cox",
-    "Kristin Flickinger",
-    "Mike Pinsky"
-   ],
-   "total": 18.5,
-   "episodes": {
-    "E1": 0,
-    "E2": 0.5,
-    "E3": 1.0,
-    "E4": 1.5,
-    "E5": 1.0,
-    "E6": 2.5,
-    "E7": 8,
-    "E8": 2,
-    "E9": 0,
-    "E10": 2,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 3,
-   "previous_rank": 4,
-   "movement": 1
-  },
-  {
-   "name": "Nick Penko",
-   "picks": [
+    "Alexis Levine",
     "Mike Pinsky",
-    "Danny \"Kilby\" Kilby",
     "Sharonda Cox"
    ],
    "total": 17.0,
    "episodes": {
     "E1": 0,
-    "E2": 1.0,
-    "E3": 0.5,
-    "E4": 1.5,
+    "E2": 0.5,
+    "E3": 1.0,
+    "E4": 1.0,
     "E5": 0.5,
-    "E6": 1.5,
-    "E7": 8,
+    "E6": 1.0,
+    "E7": 6,
     "E8": 2,
     "E9": 0,
     "E10": 2,
-    "E11": 0,
+    "E11": 3,
     "E12": 0,
     "E13": 0
    },
-   "rank": 4,
-   "previous_rank": 6,
-   "movement": 2
+   "rank": 5,
+   "previous_rank": 9,
+   "movement": 4
   },
   {
    "name": "Ryan Bicker",
@@ -1003,9 +1072,9 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 4,
-   "previous_rank": 6,
-   "movement": 2
+   "rank": 5,
+   "previous_rank": 4,
+   "movement": -1
   },
   {
    "name": "Howard Newby",
@@ -1030,8 +1099,8 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 6,
-   "previous_rank": 4,
+   "rank": 8,
+   "previous_rank": 6,
    "movement": -2
   },
   {
@@ -1057,63 +1126,9 @@
     "E12": 0,
     "E13": 0
    },
-   "rank": 7,
-   "previous_rank": 2,
-   "movement": -5
-  },
-  {
-   "name": "Taylor McAllister",
-   "picks": [
-    "Sharonda Cox",
-    "Lewis Kelly",
-    "Eric Macksoud"
-   ],
-   "total": 14.5,
-   "episodes": {
-    "E1": 0,
-    "E2": 0.5,
-    "E3": 1.0,
-    "E4": 1.5,
-    "E5": 0,
-    "E6": 1.5,
-    "E7": 6,
-    "E8": 4,
-    "E9": 0,
-    "E10": 0,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
-   "rank": 8,
-   "previous_rank": 8,
-   "movement": 0
-  },
-  {
-   "name": "Kim Kennedy",
-   "picks": [
-    "Alexis Levine",
-    "Mike Pinsky",
-    "Sharonda Cox"
-   ],
-   "total": 14.0,
-   "episodes": {
-    "E1": 0,
-    "E2": 0.5,
-    "E3": 1.0,
-    "E4": 1.0,
-    "E5": 0.5,
-    "E6": 1.0,
-    "E7": 6,
-    "E8": 2,
-    "E9": 0,
-    "E10": 2,
-    "E11": 0,
-    "E12": 0,
-    "E13": 0
-   },
    "rank": 9,
-   "previous_rank": 10,
-   "movement": 1
+   "previous_rank": 7,
+   "movement": -2
   },
   {
    "name": "Shauna Stockhaus",
@@ -1139,8 +1154,8 @@
     "E13": 0
    },
    "rank": 10,
-   "previous_rank": 11,
-   "movement": 1
+   "previous_rank": 10,
+   "movement": 0
   },
   {
    "name": "Kennedy Bicker",
@@ -1166,8 +1181,8 @@
     "E13": 0
    },
    "rank": 11,
-   "previous_rank": 9,
-   "movement": -2
+   "previous_rank": 11,
+   "movement": 0
   },
   {
    "name": "Josh Olsen",
@@ -1193,8 +1208,8 @@
     "E13": 0
    },
    "rank": 12,
-   "previous_rank": 13,
-   "movement": 1
+   "previous_rank": 12,
+   "movement": 0
   },
   {
    "name": "Julie Olsen",
@@ -1220,8 +1235,8 @@
     "E13": 0
    },
    "rank": 13,
-   "previous_rank": 14,
-   "movement": 1
+   "previous_rank": 13,
+   "movement": 0
   },
   {
    "name": "Kaitlynn Newby",
@@ -1247,8 +1262,8 @@
     "E13": 0
    },
    "rank": 13,
-   "previous_rank": 14,
-   "movement": 1
+   "previous_rank": 13,
+   "movement": 0
   },
   {
    "name": "Becky Fitch",
@@ -1274,8 +1289,8 @@
     "E13": 0
    },
    "rank": 15,
-   "previous_rank": 18,
-   "movement": 3
+   "previous_rank": 15,
+   "movement": 0
   },
   {
    "name": "Jackson Bicker",
@@ -1301,8 +1316,8 @@
     "E13": 0
    },
    "rank": 15,
-   "previous_rank": 12,
-   "movement": -3
+   "previous_rank": 15,
+   "movement": 0
   },
   {
    "name": "Matt Langseth",
@@ -1328,8 +1343,8 @@
     "E13": 0
    },
    "rank": 15,
-   "previous_rank": 18,
-   "movement": 3
+   "previous_rank": 15,
+   "movement": 0
   },
   {
    "name": "Erin Gorham",
@@ -1355,8 +1370,8 @@
     "E13": 0
    },
    "rank": 18,
-   "previous_rank": 16,
-   "movement": -2
+   "previous_rank": 18,
+   "movement": 0
   },
   {
    "name": "Giselle Davis",
@@ -1382,8 +1397,8 @@
     "E13": 0
    },
    "rank": 19,
-   "previous_rank": 17,
-   "movement": -2
+   "previous_rank": 19,
+   "movement": 0
   },
   {
    "name": "Brian Gillen",
@@ -1446,7 +1461,7 @@
     "Rob Antonson",
     "Sharonda Cox"
    ],
-   "total": 2.0,
+   "total": 5.0,
    "episodes": {
     "E1": 0,
     "E2": 0,
@@ -1458,7 +1473,7 @@
     "E8": 2,
     "E9": 0,
     "E10": 0,
-    "E11": 0,
+    "E11": 3,
     "E12": 0,
     "E13": 0
    },
@@ -2067,8 +2082,24 @@
    "airs": "2026-12-02",
    "counts": true,
    "note": "",
-   "scored": false,
-   "events": []
+   "scored": true,
+   "events": [
+    {
+     "castaway": "Cristian Chavez",
+     "label": "Voted Out WITH Idol",
+     "points": -2
+    },
+    {
+     "castaway": "Sharonda Cox",
+     "label": "Individual Immunity Win",
+     "points": 2
+    },
+    {
+     "castaway": "Sharonda Cox",
+     "label": "Win Advantage",
+     "points": 1
+    }
+   ]
   },
   {
    "number": 12,
