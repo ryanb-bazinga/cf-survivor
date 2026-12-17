@@ -128,6 +128,22 @@ td.plus { color: var(--lime); }
 tr.top td { color: var(--gold); font-weight: 600; }
 .note { color: var(--sand-faint); font-size: .85rem; margin-top: 14px; }
 
+.portrait--sm { width: min(200px, 50vw); margin: 16px 0 10px; }
+.fact-title { font-size: clamp(1.8rem, 6vw, 3.2rem); margin-top: 6px; }
+.fact-names { font-family: var(--cond); font-weight: 700; text-transform: uppercase; color: var(--gold);
+  font-size: clamp(1.6rem, 5.5vw, 3rem); line-height: 1.1; margin-top: 14px; }
+.fact-names small { display: block; font-size: .5em; color: var(--sand-dim); letter-spacing: .08em; }
+.hof { font-family: var(--sans); text-transform: none; font-weight: 400; line-height: 1.3; color: var(--sand); display: grid; gap: 10px; margin-top: 18px; text-align: left; width: min(560px, 90vw); }
+.hof__row { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 10px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 1rem; }
+.hof__row b { font-family: var(--cond); font-size: 1.3rem; color: var(--sand-dim); }
+.hof__champ { color: var(--gold); font-weight: 600; }
+.hof__last { color: var(--sand-faint); font-size: .9rem; }
+.hof__row--now { border-color: var(--gold); }
+.sound { position: fixed; right: 14px; bottom: 14px; z-index: 40; font-family: var(--cond); letter-spacing: .1em;
+  text-transform: uppercase; font-size: .85rem; background: rgba(16,36,32,.85); color: var(--sand-dim);
+  border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
+.sound[aria-pressed="false"] { color: var(--sand-faint); text-decoration: line-through; }
 canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 @media (prefers-reduced-motion: reduce) {
   .torch::before, .dots::after { animation: none; }
@@ -139,6 +155,7 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
 
 <div class="preview-bar" id="preview-bar" hidden></div>
 <canvas id="confetti"></canvas>
+<button class="sound" id="sound" type="button" aria-pressed="true" title="Sound on or off">Sound on</button>
 
 <!-- 1. Opening -->
 <section class="stage" id="s-open">
@@ -159,7 +176,20 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     <h2 class="name" id="sole-name"></h2>
     <p class="sub" id="sole-sub"></p>
   </div>
-  <div class="row fade" id="sole-next"><button class="btn" id="go-2">Now, the league champion</button></div>
+  <div class="row fade" id="sole-next"><button class="btn" id="go-2">Before the champion, a look back</button></div>
+</section>
+
+<!-- 2b. Fun facts and Hall of Fame, one slide at a time -->
+<section class="stage" id="s-fact" hidden>
+  <span class="kicker" id="fact-kicker"></span>
+  <p class="suspense" id="fact-suspense"></p>
+  <div class="reveal" id="fact-reveal">
+    <img class="portrait portrait--sm" id="fact-photo" alt="" hidden>
+    <h2 class="fact-title" id="fact-title"></h2>
+    <div class="fact-names" id="fact-names"></div>
+    <p class="sub" id="fact-sub"></p>
+  </div>
+  <div class="row fade" id="fact-next"><button class="btn" id="go-fact">Next</button></div>
 </section>
 
 <!-- 3. League champion -->
@@ -245,7 +275,99 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     const drafters = players.filter((p) => p.picks.includes(sole.name));
 
     document.querySelectorAll('.season-num').forEach((n) => { n.textContent = season.season; });
-    data = { season, sole, players, champs, drafters, preview };
+    const archives = await Promise.all((config.archiveSeasons || []).map((n) =>
+      fetch(`data/season${n}.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null)));
+    data = { season, sole, players, champs, drafters, preview, config };
+    data.facts = buildFacts(season, players, archives.filter(Boolean), config);
+  }
+
+  /* ---- fun facts: each returns a slide or null if the data can't say ---- */
+  function buildFacts(season, players, archives, config) {
+    const byName = new Map(season.castaways.map((c) => [c.name, c]));
+    const outEp = (name) => {
+      const c = byName.get(name);
+      return c && c.status === 'OUT' && !c.winner && c.out_episode ? c.out_episode : null;
+    };
+    const epTitle = (n) => {
+      const e = season.episodes.find((x) => x.number === n);
+      return e && e.title ? `Episode ${n}, “${e.title}”` : `Episode ${n}`;
+    };
+    const names = (list) => list.map((p) => esc(p.name)).join('<br>');
+    const facts = [];
+
+    // Last place: the Snuffed Torch
+    const low = Math.min(...players.map((p) => p.total));
+    const lasts = players.filter((p) => p.total === low);
+    const trophy = (config.trophy && config.trophy.name) || 'Last place';
+    facts.push({ kicker: 'Fun fact', suspense: 'Somebody has to finish last', title: trophy,
+      names: names(lasts),
+      sub: `${fmt(low)} point${low === 1 ? '' : 's'}. ${lasts.length > 1 ? 'They share the torch.' : 'The torch is yours until somebody finishes lower.'}` });
+
+    // First player with all three picks gone
+    const wiped = players.map((p) => {
+      const eps = p.picks.map(outEp);
+      return eps.every((e) => e) ? { p, ep: Math.max(...eps) } : null;
+    }).filter(Boolean);
+    if (wiped.length) {
+      const first = Math.min(...wiped.map((w) => w.ep));
+      const who = wiped.filter((w) => w.ep === first).map((w) => w.p);
+      facts.push({ kicker: 'Fun fact', suspense: 'Whose torches went out first', title: 'First to lose all three',
+        names: names(who), sub: `Wiped out after ${epTitle(first)}. ${who.length > 1 ? 'Misery loves company.' : 'Rough season.'}` });
+    }
+
+    // Last player with all three picks still in
+    const firstLoss = players.map((p) => {
+      const eps = p.picks.map(outEp).filter(Boolean);
+      return { p, ep: eps.length ? Math.min(...eps) : Infinity };
+    });
+    const latest = Math.max(...firstLoss.map((f) => f.ep));
+    const keepers = firstLoss.filter((f) => f.ep === latest).map((f) => f.p);
+    if (keepers.length && keepers.length <= 6) {
+      facts.push({ kicker: 'Fun fact', suspense: 'Who kept the whole tribe the longest', title: 'Last with all three still in',
+        names: names(keepers),
+        sub: latest === Infinity ? 'All three made it to the very end.' : `Held all three until ${epTitle(latest)}.` });
+    }
+
+    // Most drafted castaway
+    const popular = season.castaways.slice().sort((a, b) =>
+      (b.drafted_by || []).length - (a.drafted_by || []).length)[0];
+    if (popular && (popular.drafted_by || []).length) {
+      const n = popular.drafted_by.length;
+      const fate = popular.winner ? 'won the whole thing' :
+        popular.status === 'OUT' && popular.out_episode ? `went home in Episode ${popular.out_episode}` : 'made the finale';
+      facts.push({ kicker: 'Fun fact', suspense: 'The league’s favorite castaway', title: 'Most drafted',
+        photo: popular.photo, names: esc(popular.name),
+        sub: `${n} of ${players.length} players took them. They scored ${fmt(popular.points)} and ${fate}.` });
+    }
+
+    // Biggest single week
+    let best = 0; let weeks = [];
+    season.players.forEach((p) => Object.entries(p.episodes || {}).forEach(([ep, pts]) => {
+      if (pts > best) { best = pts; weeks = []; }
+      if (pts === best && pts > 0) weeks.push({ name: p.name, ep });
+    }));
+    if (weeks.length && weeks.length <= 6) {
+      const sameEp = weeks.every((w) => w.ep === weeks[0].ep);
+      facts.push({ kicker: 'Fun fact', suspense: 'The biggest single week', title: `${fmt(best)} points in one episode`,
+        names: weeks.map((w) => esc(w.name) + (sameEp ? '' : ` <small>${w.ep}</small>`)).join('<br>'),
+        sub: sameEp ? `All in ${epTitle(Number(weeks[0].ep.slice(1)))}.` : 'Best single-episode haul of the season.' });
+    }
+
+    // Hall of Fame: past champions and torch holders, this season's champ still hidden
+    const rows = archives.slice().sort((a, b) => a.season - b.season).map((a) => {
+      const top = Math.max(...a.players.map((p) => p.total));
+      const bottom = Math.min(...a.players.map((p) => p.total));
+      return `<div class="hof__row"><b>S${a.season}</b>` +
+        `<span class="hof__champ">${a.players.filter((p) => p.total === top).map((p) => esc(p.name)).join(' & ')}</span>` +
+        `<span class="hof__last">Torch: ${a.players.filter((p) => p.total === bottom).map((p) => esc(p.name)).join(', ')}</span></div>`;
+    });
+    if (rows.length) {
+      rows.push(`<div class="hof__row hof__row--now"><b>S${season.season}</b><span class="hof__champ">?</span>` +
+        `<span class="hof__last">Torch: ${lasts.map((p) => esc(p.name)).join(', ')}</span></div>`);
+      facts.push({ kicker: 'Hall of Fame', suspense: 'Every champion so far', title: 'League champions',
+        html: `<div class="hof">${rows.join('')}</div>`, sub: 'One more name to add.' });
+    }
+    return facts;
   }
 
   function renderPreviewBar(alive, sole) {
@@ -260,13 +382,15 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
   }
 
   function show(id) {
-    ['s-open', 's-sole', 's-champ', 's-final'].forEach((s) => { $(s).hidden = s !== id; });
+    ['s-open', 's-sole', 's-fact', 's-champ', 's-final'].forEach((s) => { $(s).hidden = s !== id; });
     window.scrollTo(0, 0);
   }
 
   async function typeText(el, text, ms) {
     el.innerHTML = `${esc(text)}<span class="dots"></span>`;
+    audio.roll(reduced ? 0.15 : ms / 1000);
     await pause(ms);
+    audio.hit();
     el.textContent = '';
   }
 
@@ -287,8 +411,30 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     await typeText($('sole-suspense'), 'The winner of Survivor', 2200);
     $('sole-reveal').classList.add('go');
     burst(140);
+    audio.chord([0, 4, 7]);
     await pause(1200);
     $('sole-next').classList.add('go');
+  }
+
+  /* ---- stage 2b: fun facts, one per click ---- */
+  let factIndex = 0;
+  async function playFact() {
+    const f = data.facts[factIndex];
+    if (!f) { factIndex = 0; return playChamp(); }
+    factIndex += 1;
+    show('s-fact');
+    ['fact-reveal', 'fact-next'].forEach((id) => $(id).classList.remove('go'));
+    $('fact-kicker').textContent = f.kicker;
+    $('fact-title').textContent = f.title;
+    $('fact-names').innerHTML = f.html || f.names || '';
+    $('fact-sub').textContent = f.sub || '';
+    $('fact-photo').hidden = !f.photo;
+    if (f.photo) $('fact-photo').src = f.photo;
+    $('go-fact').textContent = factIndex < data.facts.length ? 'Next' : 'Now, the league champion';
+    await typeText($('fact-suspense'), f.suspense, 1300);
+    $('fact-reveal').classList.add('go');
+    await pause(700);
+    $('fact-next').classList.add('go');
   }
 
   /* ---- stage 3: league champion ---- */
@@ -308,6 +454,7 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     await typeText($('champ-suspense'), 'Your champion is', 2000);
     $('champ-reveal').classList.add('go');
     rain(5000);
+    audio.chord([0, 4, 7, 12], true);
     await pause(1400);
     $('champ-next').classList.add('go');
   }
@@ -329,6 +476,111 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
       ? 'Preview: finale column shows only the simulated Win Survivor points.'
       : `${sole.name} won Survivor ${data.season.season}. Ties for first are settled by fire, per the league rules.`;
   }
+
+  /* ---- music: tribal drums synthesized with Web Audio, no audio files ----
+     Starts on the first button press (browsers block sound before a click).
+     A steady drum groove under a low drone, a roll under every suspense
+     line, a boom on each reveal, and a bright chord for the two winners. */
+  const audio = (() => {
+    let ctx = null; let master = null; let timer = null; let step = 0; let next = 0;
+    let on = localStorage.getItem('cf-winner-sound') !== 'off';
+    const BPM = 96; const sixteenth = 60 / BPM / 4;
+    // 16-step groove: L = low tom, H = high tom, s = shaker
+    const low  = [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0];
+    const high = [0,0,0,0, 1,0,0,0, 0,0,0,1, 1,0,1,0];
+    const shk  = [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1];
+    let noiseBuf = null;
+
+    function tom(t, f, dur, vol) {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f * 1.6, t);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.05);
+    }
+    function noise(t, dur, vol, freq) {
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 6000;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + dur + 0.05);
+    }
+    function schedule() {
+      while (next < ctx.currentTime + 0.12) {
+        const i = step % 16;
+        if (low[i]) tom(next, 70, 0.45, 0.55);
+        if (high[i]) tom(next, 140, 0.25, 0.3);
+        if (shk[i]) noise(next, 0.05, i % 4 ? 0.04 : 0.07);
+        next += sixteenth; step += 1;
+      }
+    }
+    function drone() {
+      [55, 82.4].forEach((f) => {
+        const o = ctx.createOscillator(); const lp = ctx.createBiquadFilter(); const g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.value = f;
+        lp.type = 'lowpass'; lp.frequency.value = 260;
+        g.gain.value = 0.035;
+        o.connect(lp).connect(g).connect(master); o.start();
+      });
+    }
+    return {
+      start() {
+        if (ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        master = ctx.createGain(); master.gain.value = on ? 0.8 : 0;
+        const comp = ctx.createDynamicsCompressor(); master.connect(comp).connect(ctx.destination);
+        noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        drone();
+        next = ctx.currentTime + 0.1; timer = setInterval(schedule, 25);
+      },
+      roll(sec) {
+        if (!ctx) return;
+        const t0 = ctx.currentTime; const n = Math.floor(sec * 14);
+        for (let i = 0; i < n; i++) {
+          const k = i / Math.max(n, 1);
+          tom(t0 + i * (sec / Math.max(n, 1)), 110 + 40 * k, 0.12, 0.08 + 0.3 * k);
+        }
+      },
+      hit() {
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        tom(t, 48, 1.6, 0.9); noise(t, 0.9, 0.25, 3000);
+      },
+      chord(semis, big) {
+        if (!ctx) return;
+        const t = ctx.currentTime + 0.05;
+        semis.forEach((n, i) => {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = 261.6 * Math.pow(2, n / 12);
+          const at = t + i * (big ? 0.12 : 0.08);
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(0.12, at + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, at + (big ? 3 : 1.8));
+          o.connect(g).connect(master); o.start(at); o.stop(at + 3.2);
+        });
+      },
+      toggle() {
+        on = !on;
+        localStorage.setItem('cf-winner-sound', on ? 'on' : 'off');
+        if (master) master.gain.setTargetAtTime(on ? 0.8 : 0, ctx.currentTime, 0.05);
+        if (on) this.start();
+        return on;
+      },
+      get on() { return on; },
+    };
+  })();
+  const soundBtn = $('sound');
+  const paintSound = () => {
+    soundBtn.textContent = audio.on ? 'Sound on' : 'Sound off';
+    soundBtn.setAttribute('aria-pressed', String(audio.on));
+  };
+  paintSound();
+  soundBtn.addEventListener('click', () => { audio.toggle(); paintSound(); });
 
   /* ---- confetti (no library) ---- */
   const canvas = $('confetti');
@@ -377,11 +629,14 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
   /* ---- wiring ---- */
   let busy = false;
   const guard = (fn) => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
+  $('go-1').addEventListener('click', () => audio.start());
+  $('skip').addEventListener('click', () => audio.start());
   $('go-1').addEventListener('click', guard(playSole));
-  $('go-2').addEventListener('click', guard(playChamp));
+  $('go-2').addEventListener('click', guard(playFact));
+  $('go-fact').addEventListener('click', guard(playFact));
   $('go-3').addEventListener('click', renderFinal);
   $('skip').addEventListener('click', renderFinal);
-  $('replay').addEventListener('click', () => { $('torches').classList.remove('snuffed'); show('s-open'); });
+  $('replay').addEventListener('click', () => { factIndex = 0; $('torches').classList.remove('snuffed'); show('s-open'); });
 
   load().catch((err) => {
     console.error(err);
