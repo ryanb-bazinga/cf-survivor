@@ -409,7 +409,7 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
           ? `<div class="crowd">${ahead.map((p) => `<span class="chip">${esc(p.name)}</span>`).join('')}</div>`
           : '',
         sub: `${first} finished #${boss.rank} with ${fmt(boss.total)} points on ${boss.picks.join(', ')}. ` +
-          (ahead.length ? 'Performance reviews are not affected. Probably.' : 'Well played, boss.') });
+          (ahead.length ? `${first} hates losing. Be gracious about it. Or don't.` : 'Well played, boss.') });
     }
 
     // Hall of Fame: past champions with their picks, this season's champ still hidden
