@@ -376,14 +376,20 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
 
   const STAGES = ['s-open', 's-sole', 's-fact', 's-champ', 's-final'];
   async function show(id) {
+    // Fade the whole current screen out (also when the next slide reuses it),
+    // reset its pieces with transitions off so nothing flashes, then swap.
     const current = STAGES.find((s) => !$(s).hidden);
-    if (current && current !== id) {
+    if (current) {
       $(current).classList.add('leaving');
       await pause(500);
-      $(current).classList.remove('leaving');
     }
     STAGES.forEach((s) => { $(s).hidden = s !== id; });
-    $(id).querySelectorAll('.seq').forEach((n) => n.classList.remove('go'));
+    const items = $(id).querySelectorAll('.seq');
+    items.forEach((n) => { n.style.transition = 'none'; n.classList.remove('go'); });
+    void $(id).offsetHeight; // apply the reset before transitions come back
+    items.forEach((n) => { n.style.transition = ''; });
+    if (current) $(current).classList.remove('leaving');
+    $(id).classList.remove('leaving');
     window.scrollTo(0, 0);
     await pause(150);
   }
