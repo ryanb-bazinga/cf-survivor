@@ -46,8 +46,8 @@ a { color: var(--orange); }
 h1, h2, h3 { font-family: var(--cond); text-transform: uppercase; letter-spacing: .03em; line-height: 1.02; margin: 0; }
 
 .preview-bar {
-  position: sticky; top: 0; z-index: 20; background: #5a3a00; color: #ffe7b0;
-  font-size: .9rem; text-align: center; padding: 8px 14px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(60,38,0,.92); color: #ffe7b0;
+  font-size: .8rem; text-align: center; padding: 6px 12px; line-height: 1.35;
 }
 .preview-bar b { color: #fff; }
 .preview-bar .picks { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
@@ -137,7 +137,7 @@ tr.top td { color: var(--gold); font-weight: 600; }
 .hof__champ { color: var(--gold); font-weight: 600; }
 .hof__last { color: var(--sand-faint); font-size: .9rem; }
 .hof__row--now { border-color: var(--gold); }
-.sound { position: fixed; right: 14px; bottom: 14px; z-index: 40; font-family: var(--cond); letter-spacing: .1em;
+.sound { position: fixed; right: 14px; bottom: calc(14px + var(--bar, 0px)); z-index: 40; font-family: var(--cond); letter-spacing: .1em;
   text-transform: uppercase; font-size: .85rem; background: rgba(16,36,32,.85); color: var(--sand-dim);
   border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
 .sound[aria-pressed="false"] { color: var(--sand-faint); text-decoration: line-through; }
@@ -180,6 +180,12 @@ tr.top td { color: var(--gold); font-weight: 600; }
 .big, .fact-title, .name, .champ, .fact-names { text-shadow: 0 4px 24px rgba(0,0,0,.85); }
 .name, .champ { text-shadow: 0 0 30px rgba(255,170,60,.35), 0 4px 24px rgba(0,0,0,.85); }
 table { background: rgba(6,20,14,.7); border-radius: 12px; }
+@media (max-width: 640px) {
+  .stage { justify-content: flex-start; padding-top: 28px; }
+  .stage#s-open { padding-top: 36px; }
+  .torches { margin: 56px 0 24px; }
+  .torch { height: 80px; }
+}
 canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 @media (prefers-reduced-motion: reduce) {
   .torch::before, .jungle, .ember { animation: none; }
@@ -409,8 +415,15 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
       const on = c.name === sole.name ? ' class="on"' : '';
       return `<a${on} href="?winner=${slug(c.name)}">${esc(c.name.replace(/".*?" /, ''))}</a>`;
     }).join('');
-    bar.innerHTML = `<b>Preview.</b> Placeholder winner. Standings add only the +${WIN_POINTS} Win Survivor points; ` +
-      `real results fill in after the finale build. Try another winner:<div class="picks">${links}</div>`;
+    bar.innerHTML = `<b>Demo.</b> Placeholder winner; only the +${WIN_POINTS} Win Survivor points are added. ` +
+      `Try another winner:<div class="picks">${links}</div>`;
+    // keep content and the Sound button clear of the bar
+    const fit = () => {
+      const h = bar.offsetHeight;
+      document.documentElement.style.setProperty('--bar', `${h}px`);
+      document.body.style.paddingBottom = `${h}px`;
+    };
+    fit(); addEventListener('resize', fit);
   }
 
   const STAGES = ['s-open', 's-sole', 's-fact', 's-champ', 's-final'];
