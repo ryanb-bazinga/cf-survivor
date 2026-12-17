@@ -163,7 +163,7 @@
     "castPhotos": true,
     "pickSubmission": false,
     "welcome": true,
-    "winnerReveal": false
+    "winnerReveal": true
   },
   "seasons": {
     "51": {
