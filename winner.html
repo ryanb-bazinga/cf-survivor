@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CF Survivor League · Finale</title>
+<meta name="description" content="The Sole Survivor and the CF Survivor League champion.">
+<meta name="theme-color" content="#0A1614">
+<meta property="og:title" content="CF Survivor League · Finale">
+<meta property="og:description" content="The tribe has spoken. See who won the season and the league.">
+<meta property="og:image" content="https://ryanb-bazinga.github.io/cf-survivor/assets/img/share-card.png?v=51">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Finale reveal page. Everything here comes from data/season51.json, so it
+  fills itself in once build.py runs with the finale ticked in the workbook
+  (the "Win Survivor" box decides the Sole Survivor).
+
+  Until then it runs in preview mode: it pretends a castaway won, adds the
+  +6 Win Survivor points to everyone who drafted them, and labels the page
+  as a preview. Add ?winner=mike-pinsky (any castaway slug) to try a
+  different outcome. Add ?preview to force preview mode after the build.
+-->
+<style>
+:root {
+  --ink: #0A1614; --ink-2: #102420; --surface: #16302A; --line: #2A5049;
+  --sand: #F1F3F0; --sand-dim: #B9C6C0; --sand-faint: #7E9189;
+  --orange: #FE8730; --gold: #E8C468; --cyan: #32B9DB; --lime: #CDD943;
+  --sans: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cond: "Barlow Condensed", "Barlow", Impact, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(70% 45% at 50% 105%, rgba(255,120,30,.32) 0%, rgba(255,90,20,.08) 45%, transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, #12382a 0%, #0b2419 45%, #061510 100%);
+  min-height: 100vh;
+  color: var(--sand); font-family: var(--sans); line-height: 1.5;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: var(--orange); }
+h1, h2, h3 { font-family: var(--cond); text-transform: uppercase; letter-spacing: .03em; line-height: 1.02; margin: 0; }
+
+.preview-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(60,38,0,.92); color: #ffe7b0;
+  font-size: .8rem; text-align: center; padding: 6px 12px; line-height: 1.35;
+}
+.preview-bar b { color: #fff; }
+.preview-bar .picks { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+.preview-bar a { color: #fff; background: rgba(255,255,255,.12); border-radius: 99px; padding: 2px 10px; text-decoration: none; font-size: .85rem; }
+.preview-bar a.on { background: var(--orange); color: #1a0d00; font-weight: 700; }
+
+.stage { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
+.stage[hidden] { display: none; }
+.kicker { font-family: var(--cond); letter-spacing: .35em; text-transform: uppercase; color: var(--sand-dim); font-size: clamp(.9rem, 2.6vw, 1.15rem); }
+.logo { width: min(240px, 55vw); margin: 18px 0 8px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+.big { font-size: clamp(2.6rem, 9vw, 5.5rem); }
+.big em { font-style: normal; color: var(--orange); }
+
+/* torches */
+.torches { display: flex; gap: clamp(40px, 16vw, 160px); margin: 70px 0 30px; }
+.torch { width: 16px; height: 110px; background: linear-gradient(#6b4a2a, #3b2716); border-radius: 4px; position: relative; }
+.torch::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%; width: 34px; height: 52px; margin-left: -17px;
+  background: radial-gradient(ellipse at 50% 80%, #fff6c8 0%, #ffcf4a 25%, #ff7a1a 55%, rgba(255,60,0,0) 75%);
+  border-radius: 50% 50% 45% 45%; filter: blur(1px);
+  animation: flicker 1.1s infinite alternate ease-in-out; transform-origin: 50% 100%;
+}
+.torch:nth-child(2)::before { animation-delay: -.5s; }
+@keyframes flicker {
+  0% { transform: scale(1, 1) rotate(-2deg); opacity: .95; }
+  50% { transform: scale(.92, 1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1.05, .94) rotate(-1deg); opacity: .9; }
+}
+.snuffed .torch::before { animation: snuff .6s forwards; }
+@keyframes snuff { to { transform: scale(.1, .2); opacity: 0; } }
+
+.btn {
+  font-family: var(--cond); font-weight: 700; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--orange); color: #1a0d00; border: 0; border-radius: 99px; padding: 14px 30px; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(254,135,48,.35);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn--ghost { background: transparent; color: var(--sand-dim); box-shadow: none; border: 1px solid var(--line); font-size: 1rem; padding: 10px 22px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+
+.fade { opacity: 0; transform: translateY(12px); transition: opacity .6s, transform .6s; }
+.fade.go { opacity: 1; transform: none; }
+
+.portrait {
+  width: min(300px, 68vw); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px;
+  border: 3px solid var(--gold); box-shadow: 0 0 0 8px rgba(232,196,104,.12), 0 24px 60px rgba(0,0,0,.6), 0 0 80px rgba(254,135,48,.35);
+  margin: 22px 0 18px;
+}
+.name { font-size: clamp(2.4rem, 8vw, 4.6rem); color: var(--gold); text-shadow: 0 4px 30px rgba(232,196,104,.35); }
+.sub { color: var(--sand-dim); margin-top: 10px; font-size: 1.05rem; max-width: 560px; }
+.sub b { color: var(--sand); }
+
+.champ { font-size: clamp(2.8rem, 10vw, 6rem); color: var(--gold); text-shadow: 0 4px 40px rgba(232,196,104,.45); }
+.champ-picks { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: .9rem; color: var(--sand-dim); background: rgba(16,36,32,.7); }
+.chip--win { border-color: var(--gold); color: var(--gold); }
+
+/* final standings */
+.final { max-width: 760px; width: 100%; margin: 0 auto; }
+.podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; align-items: end; margin: 26px 0 30px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px 14px 4px 4px; padding: 14px 8px; }
+.step__place { font-family: var(--cond); font-size: 2rem; font-weight: 700; }
+.step__name { font-weight: 600; line-height: 1.2; }
+.step__pts { color: var(--sand-dim); font-size: .9rem; }
+.step--1 { min-height: 190px; border-color: var(--gold); } .step--1 .step__place { color: var(--gold); }
+.step--2 { min-height: 150px; } .step--2 .step__place { color: #cfd6d3; }
+.step--3 { min-height: 120px; } .step--3 .step__place { color: #d39a62; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; }
+th { font-family: var(--cond); text-transform: uppercase; letter-spacing: .1em; color: var(--sand-faint); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid rgba(42,80,73,.5); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.plus { color: var(--lime); }
+tr.top td { color: var(--gold); font-weight: 600; }
+.note { color: var(--sand-faint); font-size: .85rem; margin-top: 14px; }
+
+.portrait--sm { width: min(200px, 50vw); margin: 16px 0 10px; }
+.fact-title { font-size: clamp(1.8rem, 6vw, 3.2rem); margin-top: 6px; }
+.fact-names { font-family: var(--cond); font-weight: 700; text-transform: uppercase; color: var(--gold);
+  font-size: clamp(1.6rem, 5.5vw, 3rem); line-height: 1.1; margin-top: 14px; }
+.fact-names small { display: block; font-family: var(--sans); font-weight: 500; text-transform: none;
+  font-size: max(.95rem, .38em); color: var(--sand-dim); letter-spacing: 0; margin: 2px 0 12px; }
+.hof__picks { display: block; font-size: .8rem; color: var(--sand-faint); font-weight: 400; }
+.hof { font-family: var(--sans); text-transform: none; font-weight: 400; line-height: 1.3; color: var(--sand); display: grid; gap: 10px; margin-top: 18px; text-align: left; width: min(560px, 90vw); }
+.hof__row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 1rem; }
+.hof__row b { font-family: var(--cond); font-size: 1.3rem; color: var(--sand-dim); }
+.hof__champ { color: var(--gold); font-weight: 600; }
+.hof__last { color: var(--sand-faint); font-size: .9rem; }
+.hof__row--now { border-color: var(--gold); }
+.sound { position: fixed; right: 14px; bottom: calc(14px + var(--bar, 0px)); z-index: 40; font-family: var(--cond); letter-spacing: .1em;
+  text-transform: uppercase; font-size: .85rem; background: rgba(16,36,32,.85); color: var(--sand-dim);
+  border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
+.sound[aria-pressed="false"] { color: var(--sand-faint); text-decoration: line-through; }
+.stage { transition: opacity .5s ease; }
+.stage.leaving { opacity: 0; }
+.seq { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+.seq--pop { transform: scale(.92); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, 1.2, .4, 1); }
+.seq.go { opacity: 1; transform: none; }
+.fact-title { color: var(--sand); }
+/* jungle framing and firelight */
+.jungle { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: url("assets/img/winner-jungle.svg") center / cover no-repeat;
+  animation: sway 9s ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes sway { from { transform: scale(1.02) rotate(-.4deg); } to { transform: scale(1.03) rotate(.4deg); } }
+.vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(75% 70% at 50% 50%, transparent 40%, rgba(2,8,5,.75) 100%); }
+.stage { position: relative; z-index: 1; }
+.embers { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ember { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%;
+  background: #ffb347; box-shadow: 0 0 8px 2px rgba(255,140,40,.8);
+  animation: rise linear infinite; opacity: 0; }
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: .9; }
+  100% { transform: translate(var(--dx), -85vh); opacity: 0; }
+}
+/* wood planks for cards */
+.step, .hof__row {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #4a2f1a, #3a2414);
+  border-color: #6b4524; box-shadow: inset 0 1px 0 rgba(255,220,170,.12), 0 8px 20px rgba(0,0,0,.45);
+}
+.hof__row b, .step__pts, .hof__picks { color: #d9c3a3; }
+.hof__row--now, .step--1 { border-color: var(--gold); }
+.btn { background: linear-gradient(180deg, #ff9a42, #e2671a); border: 2px solid #7a3d10; }
+.btn--ghost { background: rgba(20,40,28,.6); border: 1px solid #4b6b48; }
+.kicker { color: #c9d6a8; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.big, .fact-title, .name, .champ, .fact-names { text-shadow: 0 4px 24px rgba(0,0,0,.85); }
+.name, .champ { text-shadow: 0 0 30px rgba(255,170,60,.35), 0 4px 24px rgba(0,0,0,.85); }
+table { background: rgba(6,20,14,.7); border-radius: 12px; }
+@media (max-width: 640px) {
+  .stage { justify-content: flex-start; padding-top: 28px; }
+  .stage#s-open { padding-top: 36px; }
+  .torches { margin: 56px 0 24px; }
+  .torch { height: 80px; }
+}
+.crowd { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 760px; margin: 6px auto 0;
+  font-family: var(--sans); text-transform: none; font-weight: 500; line-height: 1.3; }
+.crowd .chip { font-size: 1rem; color: var(--sand); background: rgba(16,36,32,.8); border-color: #4b6b48; }
+.hof__tag { font-family: var(--cond); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #1a0d00; background: var(--gold); border-radius: 99px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+@media (prefers-reduced-motion: reduce) {
+  .torch::before, .jungle, .ember { animation: none; }
+  .embers { display: none; }
+  .seq, .seq--pop { transition: opacity .3s; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="jungle" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+<div class="preview-bar" id="preview-bar" hidden></div>
+<canvas id="confetti"></canvas>
+<audio id="music" src="assets/audio/finale.mp3" loop preload="auto"></audio>
+<button class="sound" id="sound" hidden type="button" aria-pressed="true" title="Sound on or off">Sound on</button>
+
+<!-- 1. Opening -->
+<section class="stage" id="s-open">
+  <span class="kicker" id="open-kicker">Cornerstone Fellowship Survivor League</span>
+  <img class="logo" src="assets/img/season-logo.png" alt="">
+  <h1 class="big">The Final <em>Tribal</em></h1>
+  <div class="torches" id="torches"><span class="torch"></span><span class="torch"></span></div>
+  <button class="btn" id="go-1">Read the votes</button>
+  <div class="row"><button class="btn btn--ghost" id="skip">Skip to final standings</button></div>
+</section>
+
+<!-- 2. Sole Survivor -->
+<section class="stage" id="s-sole" hidden>
+  <span class="kicker seq" id="sole-kicker">The jury has voted</span>
+  <h2 class="fact-title seq" id="sole-title"></h2>
+  <img class="portrait seq seq--pop" id="sole-photo" alt="">
+  <h2 class="name seq seq--pop" id="sole-name"></h2>
+  <p class="sub seq" id="sole-sub"></p>
+  <div class="row seq" id="sole-next"><button class="btn" id="go-2">Before the champion, a look back</button></div>
+</section>
+
+<!-- 2b. Fun facts and Hall of Fame, one slide at a time -->
+<section class="stage" id="s-fact" hidden>
+  <span class="kicker seq" id="fact-kicker"></span>
+  <h2 class="fact-title seq" id="fact-title"></h2>
+  <img class="portrait portrait--sm seq seq--pop" id="fact-photo" alt="" hidden>
+  <div class="fact-names seq seq--pop" id="fact-names"></div>
+  <p class="sub seq" id="fact-sub"></p>
+  <div class="row seq" id="fact-next"><button class="btn" id="go-fact">Next</button></div>
+</section>
+
+<!-- 3. League champion -->
+<section class="stage" id="s-champ" hidden>
+  <span class="kicker seq" id="champ-kicker"></span>
+  <h2 class="fact-title seq" id="champ-title"></h2>
+  <h2 class="champ seq seq--pop" id="champ-name"></h2>
+  <p class="sub seq" id="champ-sub"></p>
+  <div class="champ-picks seq" id="champ-picks"></div>
+  <div class="row seq" id="champ-next"><button class="btn" id="go-3">Final standings</button></div>
+</section>
+
+<!-- 4. Final standings -->
+<section class="stage" id="s-final" hidden>
+  <div class="final">
+    <span class="kicker">Survivor <span class="season-num"></span> · Final standings</span>
+    <div class="podium" id="podium"></div>
+    <table>
+      <thead><tr><th>#</th><th>Player</th><th>Picks</th><th class="num">Finale</th><th class="num">Total</th></tr></thead>
+      <tbody id="final-body"></tbody>
+    </table>
+    <p class="note" id="final-note"></p>
+    <div class="row">
+      <button class="btn btn--ghost" id="replay">Replay the reveal</button>
+      <a class="btn btn--ghost" href="./" style="text-decoration:none">Back to the league site</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  const WIN_POINTS = 6;
+  const BOSS = 'Chris Stockhaus'; // the "finished ahead of Chris" slide; blank to drop it          // "Win Survivor" in the scoring table
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => (Math.round(n * 10) / 10).toString();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pause = (ms) => sleep(reduced ? 150 : ms);
+
+  let data; // { season, sole, players (sorted, ranked), champs, finaleLabel, preview }
+
+  async function load() {
+    const config = await (await fetch('data/config.json', { cache: 'no-store' })).json();
+    const num = config.currentSeason;
+    const season = await (await fetch(`data/season${num}.json`, { cache: 'no-store' })).json();
+    const params = new URLSearchParams(location.search);
+
+    const finale = season.episodes[season.episodes.length - 1];
+    const finaleLabel = finale.label;
+    let sole = season.castaways.find((c) => c.winner);
+    const preview = !sole || params.has('preview') || params.has('winner');
+
+    let players = season.players.map((p) => ({
+      name: p.name, picks: p.picks, total: p.total,
+      finale: (p.episodes && p.episodes[finaleLabel]) || 0,
+    }));
+
+    if (preview) {
+      // Pretend someone won: pick from ?winner=slug, else the castaway still
+      // in the game with the most points. Only the +6 is simulated.
+      const alive = season.castaways.filter((c) => c.status !== 'OUT' || c.winner);
+      const wanted = params.get('winner');
+      sole = (wanted && season.castaways.find((c) => slug(c.name) === wanted)) ||
+        sole || alive.slice().sort((a, b) => b.points - a.points)[0];
+      if (!sole.winner) {
+        players.forEach((p) => {
+          if (p.picks.includes(sole.name)) { p.total += WIN_POINTS; p.finale += WIN_POINTS; }
+        });
+      }
+      renderPreviewBar(alive, sole);
+    }
+
+    players.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+    players.forEach((p, i) => {
+      p.rank = i && p.total === players[i - 1].total ? players[i - 1].rank : i + 1;
+    });
+    const champs = players.filter((p) => p.rank === 1);
+    const drafters = players.filter((p) => p.picks.includes(sole.name));
+
+    document.querySelectorAll('.season-num').forEach((n) => { n.textContent = season.season; });
+    const archives = await Promise.all((config.archiveSeasons || []).map((n) =>
+      fetch(`data/season${n}.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null)));
+    data = { season, sole, players, champs, drafters, preview, config };
+    data.facts = buildFacts(season, players, archives.filter(Boolean), config);
+  }
+
+  /* ---- fun facts: each returns a slide or null if the data can't say ---- */
+  function buildFacts(season, players, archives, config) {
+    const byName = new Map(season.castaways.map((c) => [c.name, c]));
+    const outEp = (name) => {
+      const c = byName.get(name);
+      return c && c.status === 'OUT' && !c.winner && c.out_episode ? c.out_episode : null;
+    };
+    const epTitle = (n) => {
+      const e = season.episodes.find((x) => x.number === n);
+      return e && e.title ? `Episode ${n}, “${e.title}”` : `Episode ${n}`;
+    };
+    const pickLine = (p) => p.picks.map(esc).join(', ');
+    const names = (list) => list.map((p) => `${esc(p.name)}<small>${pickLine(p)}</small>`).join('');
+    const facts = [];
+
+    // Last place: the Snuffed Torch
+    const low = Math.min(...players.map((p) => p.total));
+    const lasts = players.filter((p) => p.total === low);
+    const trophy = (config.trophy && config.trophy.name) || 'Last place';
+    facts.push({ kicker: 'Fun fact', suspense: 'Somebody has to finish last', title: trophy,
+      names: names(lasts),
+      sub: `${fmt(low)} point${low === 1 ? '' : 's'}. ${lasts.length > 1 ? 'They share the torch.' : 'The torch is yours until somebody finishes lower.'}` });
+
+    // First player with all three picks gone
+    const wiped = players.map((p) => {
+      const eps = p.picks.map(outEp);
+      return eps.every((e) => e) ? { p, ep: Math.max(...eps) } : null;
+    }).filter(Boolean);
+    if (wiped.length) {
+      const first = Math.min(...wiped.map((w) => w.ep));
+      const who = wiped.filter((w) => w.ep === first).map((w) => w.p);
+      facts.push({ kicker: 'Fun fact', suspense: 'Whose torches went out first', title: 'First to lose all three',
+        names: names(who), sub: `Wiped out after ${epTitle(first)}. ${who.length > 1 ? 'Misery loves company.' : 'Rough season.'}` });
+    }
+
+    // Last player with all three picks still in
+    const firstLoss = players.map((p) => {
+      const eps = p.picks.map(outEp).filter(Boolean);
+      return { p, ep: eps.length ? Math.min(...eps) : Infinity };
+    });
+    const latest = Math.max(...firstLoss.map((f) => f.ep));
+    const keepers = firstLoss.filter((f) => f.ep === latest).map((f) => f.p);
+    if (keepers.length && keepers.length <= 6) {
+      facts.push({ kicker: 'Fun fact', suspense: 'Who kept the whole tribe the longest', title: 'Last with all three still in',
+        names: names(keepers),
+        sub: latest === Infinity ? 'All three made it to the very end.' : `Held all three until ${epTitle(latest)}.` });
+    }
+
+    // Most drafted castaway
+    const popular = season.castaways.slice().sort((a, b) =>
+      (b.drafted_by || []).length - (a.drafted_by || []).length)[0];
+    if (popular && (popular.drafted_by || []).length) {
+      const n = popular.drafted_by.length;
+      const fate = popular.winner ? 'won the whole thing' :
+        popular.status === 'OUT' && popular.out_episode ? `went home in Episode ${popular.out_episode}` : 'made the finale';
+      facts.push({ kicker: 'Fun fact', suspense: 'The league’s favorite castaway', title: 'Most drafted',
+        photo: popular.photo, names: esc(popular.name),
+        sub: `${n} of ${players.length} players took them. They scored ${fmt(popular.points)} and ${fate}.` });
+    }
+
+    // Biggest single week
+    let best = 0; let weeks = [];
+    season.players.forEach((p) => Object.entries(p.episodes || {}).forEach(([ep, pts]) => {
+      if (pts > best) { best = pts; weeks = []; }
+      if (pts === best && pts > 0) weeks.push({ name: p.name, ep, picks: p.picks });
+    }));
+    if (weeks.length && weeks.length <= 6) {
+      const sameEp = weeks.every((w) => w.ep === weeks[0].ep);
+      facts.push({ kicker: 'Fun fact', suspense: 'The biggest single week', title: `${fmt(best)} points in one episode`,
+        names: weeks.map((w) => `${esc(w.name)}<small>${(sameEp ? '' : `${w.ep} · `)}${esc(w.picks.join(', '))}</small>`).join(''),
+        sub: sameEp ? `All in ${epTitle(Number(weeks[0].ep.slice(1)))}.` : 'Best single-episode haul of the season.' });
+    }
+
+    // Finished ahead of the boss
+    const boss = players.find((p) => p.name === BOSS);
+    if (boss) {
+      const ahead = players.filter((p) => p.total > boss.total);
+      const first = boss.name.split(' ')[0];
+      facts.push({ kicker: 'Outwit. Outplay. Out-Chris.', suspense: 'Outwit. Outplay. Out-Chris.',
+        title: ahead.length ? `${ahead.length} of ${players.length} finished ahead of ${first}` : `Nobody beat ${first}`,
+        html: ahead.length
+          ? `<div class="crowd">${ahead.map((p) => `<span class="chip">${esc(p.name)}</span>`).join('')}</div>`
+          : '',
+        sub: `${first} finished #${boss.rank} with ${fmt(boss.total)} points on ${boss.picks.join(', ')}. ` +
+          (ahead.length ? `${first} hates losing. Be gracious about it. Or don't.` : 'Well played, boss.') });
+    }
+
+    // Hall of Fame: past champions with their picks, this season's champ still hidden
+    const won = {};
+    const rows = archives.slice().sort((a, b) => a.season - b.season).map((a) => {
+      const top = Math.max(...a.players.map((p) => p.total));
+      return `<div class="hof__row"><b>S${a.season}</b>` +
+        `<span class="hof__champ">${a.players.filter((p) => p.total === top).map((p) => { won[p.name] = (won[p.name] || 0) + 1; return esc(p.name) + (won[p.name] > 1 ? ` <span class="hof__tag">${won[p.name]}x champ</span>` : '') + `<span class="hof__picks">${p.picks.map(esc).join(', ')}</span>`; }).join('')}</span>` + '</div>';
+    });
+    if (rows.length) {
+      rows.push(`<div class="hof__row hof__row--now"><b>S${season.season}</b><span class="hof__champ">?</span>` + '</div>');
+      facts.push({ kicker: 'Hall of Fame', suspense: 'Every champion so far', title: 'League champions',
+        html: `<div class="hof">${rows.join('')}</div>`, sub: 'One more name to add.' });
+    }
+    return facts;
+  }
+
+  function renderPreviewBar(alive, sole) {
+    const bar = $('preview-bar');
+    bar.hidden = false;
+    const links = alive.map((c) => {
+      const on = c.name === sole.name ? ' class="on"' : '';
+      return `<a${on} href="?winner=${slug(c.name)}">${esc(c.name.replace(/".*?" /, ''))}</a>`;
+    }).join('');
+    bar.innerHTML = `<b>Demo.</b> Placeholder winner; only the +${WIN_POINTS} Win Survivor points are added. ` +
+      `Try another winner:<div class="picks">${links}</div>`;
+    // keep content and the Sound button clear of the bar
+    const fit = () => {
+      const h = bar.offsetHeight;
+      document.documentElement.style.setProperty('--bar', `${h}px`);
+      document.body.style.paddingBottom = `${h}px`;
+    };
+    fit(); addEventListener('resize', fit);
+  }
+
+  const STAGES = ['s-open', 's-sole', 's-fact', 's-champ', 's-final'];
+  async function show(id) {
+    // Fade the whole current screen out (also when the next slide reuses it),
+    // reset its pieces with transitions off so nothing flashes, then swap.
+    const current = STAGES.find((s) => !$(s).hidden);
+    if (current) {
+      $(current).classList.add('leaving');
+      await pause(500);
+    }
+    STAGES.forEach((s) => { $(s).hidden = s !== id; });
+    const items = $(id).querySelectorAll('.seq');
+    items.forEach((n) => { n.style.transition = 'none'; n.classList.remove('go'); });
+    void $(id).offsetHeight; // apply the reset before transitions come back
+    items.forEach((n) => { n.style.transition = ''; });
+    if (current) $(current).classList.remove('leaving');
+    $(id).classList.remove('leaving');
+    window.scrollTo(0, 0);
+    await pause(150);
+  }
+  // Fade one or more elements in, then hold for `hold` ms.
+  async function reveal(ids, hold) {
+    [].concat(ids).forEach((id) => { if (!$(id).hidden) $(id).classList.add('go'); });
+    await pause(hold);
+  }
+
+  /* ---- stage 2: Sole Survivor ---- */
+  async function playSole() {
+    $('torches').classList.add('snuffed');
+    await pause(900);
+    await show('s-sole');
+    const { sole, drafters } = data;
+    $('sole-title').textContent = `The Sole Survivor of Survivor ${data.season.season}`;
+    $('sole-photo').src = sole.photo_full || sole.photo || 'assets/img/season-logo.png';
+    $('sole-photo').alt = sole.name;
+    $('sole-name').textContent = sole.name;
+    const n = drafters.length;
+    $('sole-sub').innerHTML = n
+      ? `<b>+${WIN_POINTS}</b> for the ${n === 1 ? 'one player' : `${n} players`} who drafted them.`
+      : 'Nobody in the league drafted them.';
+    await reveal('sole-kicker', 1200);
+    await reveal('sole-title', 2200);          // let the category land
+    await reveal(['sole-photo', 'sole-name'], 0);
+    burst(140);
+    await pause(1600);
+    await reveal('sole-sub', 1000);
+    await reveal('sole-next', 0);
+  }
+
+  /* ---- stage 2b: fun facts, one per click ---- */
+  let factIndex = 0;
+  async function playFact() {
+    const f = data.facts[factIndex];
+    if (!f) { factIndex = 0; return playChamp(); }
+    factIndex += 1;
+    await show('s-fact');
+    $('fact-kicker').textContent = f.suspense || f.kicker;
+    $('fact-title').textContent = f.title;
+    $('fact-names').innerHTML = f.html || f.names || '';
+    $('fact-sub').textContent = f.sub || '';
+    $('fact-photo').hidden = !f.photo;
+    if (f.photo) $('fact-photo').src = f.photo;
+    $('go-fact').textContent = factIndex < data.facts.length ? 'Next' : 'Now, the league champion';
+    await reveal('fact-kicker', 500);
+    await reveal('fact-title', 1800);          // category first, a beat to read it
+    await reveal(['fact-photo', 'fact-names'], 1300);
+    await reveal('fact-sub', 800);
+    await reveal('fact-next', 0);
+  }
+
+  /* ---- stage 3: league champion ---- */
+  async function playChamp() {
+    await show('s-champ');
+    const { champs, sole } = data;
+    const tie = champs.length > 1;
+    $('champ-kicker').textContent = `After ${data.season.episodes.length} episodes`;
+    $('champ-title').textContent = `Your Survivor ${data.season.season} League Champion`;
+    $('champ-name').textContent = champs.map((c) => c.name).join(' & ');
+    $('champ-sub').innerHTML = tie
+      ? `Tied at <b>${fmt(champs[0].total)}</b> points. Per league rules it goes to a fire-making showdown.`
+      : `<b>${fmt(champs[0].total)}</b> points. ${champs[0].total - (data.players[1] ? data.players[1].total : 0) > 0
+          ? `Won by ${fmt(champs[0].total - data.players[1].total)}.` : ''}`;
+    $('champ-picks').innerHTML = champs[0].picks
+      .map((p) => `<span class="chip${p === sole.name ? ' chip--win' : ''}">${esc(p)}</span>`).join('');
+    await reveal('champ-kicker', 1400);
+    await reveal('champ-title', 2800);         // longest pause of the night
+    await reveal('champ-name', 0);
+    rain(5000);
+    await pause(1800);
+    await reveal(['champ-sub', 'champ-picks'], 1000);
+    await reveal('champ-next', 0);
+  }
+
+  /* ---- stage 4: final standings ---- */
+  async function renderFinal() {
+    await show('s-final');
+    const { players, sole, preview } = data;
+    const order = [1, 0, 2]; // 2nd, 1st, 3rd
+    $('podium').innerHTML = order.map((i) => players[i]).filter(Boolean).map((p) =>
+      `<div class="step step--${Math.min(p.rank, 3)}"><div class="step__place">${p.rank}</div>` +
+      `<div class="step__name">${esc(p.name)}</div><div class="step__pts">${fmt(p.total)} pts</div></div>`).join('');
+    $('final-body').innerHTML = players.map((p) => `<tr class="${p.rank === 1 ? 'top' : ''}">` +
+      `<td>${p.rank}</td><td>${esc(p.name)}</td>` +
+      `<td>${p.picks.map((c) => (c === sole.name ? `<b>${esc(c)}</b>` : esc(c))).join(', ')}</td>` +
+      `<td class="num ${p.finale > 0 ? 'plus' : ''}">${p.finale > 0 ? '+' : ''}${fmt(p.finale)}</td>` +
+      `<td class="num">${fmt(p.total)}</td></tr>`).join('');
+    $('final-note').textContent = preview
+      ? 'Preview: finale column shows only the simulated Win Survivor points.'
+      : `${sole.name} won Survivor ${data.season.season}. Ties for first are settled by fire, per the league rules.`;
+  }
+
+  /* ---- music: plays assets/audio/finale.mp3 if it exists ----
+     Starts on the first button press (browsers block sound before a click)
+     and fades in. If the file is missing the Sound button stays hidden. */
+  const music = $('music');
+  const soundBtn = $('sound');
+  let soundOn = localStorage.getItem('cf-winner-sound') !== 'off';
+  const paintSound = () => {
+    soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+  };
+  const showSound = () => { soundBtn.hidden = false; paintSound(); };
+  if (music.readyState >= 2) showSound(); else music.addEventListener('loadeddata', showSound, { once: true });
+  music.addEventListener('error', () => { soundBtn.hidden = true; });
+  function fadeTo(target, ms) {
+    const start = music.volume; const t0 = performance.now();
+    (function tick(now) {
+      const k = Math.min(1, (now - t0) / ms);
+      music.volume = start + (target - start) * k;
+      if (k < 1) requestAnimationFrame(tick); else if (!target) music.pause();
+    })(t0);
+  }
+  const audio = {
+    start() {
+      if (!soundOn || !music.paused || music.error) return;
+      music.volume = 0;
+      music.play().then(() => fadeTo(0.7, 2500)).catch(() => {});
+    },
+  };
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    localStorage.setItem('cf-winner-sound', soundOn ? 'on' : 'off');
+    paintSound();
+    if (soundOn) audio.start(); else fadeTo(0, 400);
+  });
+
+  /* ---- embers drifting up from the fire ---- */
+  (function embers() {
+    const box = $('embers');
+    for (let i = 0; i < 26; i++) {
+      const e = document.createElement('span');
+      e.className = 'ember';
+      e.style.left = `${Math.random() * 100}%`;
+      e.style.setProperty('--dx', `${Math.random() * 120 - 60}px`);
+      e.style.animationDuration = `${6 + Math.random() * 7}s`;
+      e.style.animationDelay = `${-Math.random() * 12}s`;
+      const size = 2 + Math.random() * 3;
+      e.style.width = e.style.height = `${size}px`;
+      box.appendChild(e);
+    }
+  })();
+
+  /* ---- confetti (no library) ---- */
+  const canvas = $('confetti');
+  const ctx = canvas.getContext('2d');
+  const colors = ['#E8C468', '#F3D98B', '#FE8730', '#C7621C', '#B8862E']; // gold and torch orange only
+  let bits = [];
+  let running = false;
+  function size() { canvas.width = innerWidth; canvas.height = innerHeight; }
+  addEventListener('resize', size); size();
+  function add(x, y, vx, vy) {
+    bits.push({ x, y, vx, vy, r: Math.random() * 6 + 4, a: Math.random() * 6, va: Math.random() * .3 - .15,
+      c: colors[(Math.random() * colors.length) | 0], life: 0 });
+  }
+  function burst(n) {
+    if (reduced) return;
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * Math.PI * 2, sp = Math.random() * 9 + 3;
+      add(innerWidth / 2, innerHeight / 2.4, Math.cos(ang) * sp, Math.sin(ang) * sp - 4);
+    }
+    loop();
+  }
+  function rain(ms) {
+    if (reduced) return;
+    const end = Date.now() + ms;
+    (function drip() {
+      for (let i = 0; i < 6; i++) add(Math.random() * innerWidth, -10, Math.random() * 2 - 1, Math.random() * 2 + 2);
+      loop();
+      if (Date.now() < end) setTimeout(drip, 60);
+    })();
+  }
+  function loop() {
+    if (running) return;
+    running = true;
+    (function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      bits = bits.filter((b) => b.y < canvas.height + 20 && b.life < 600);
+      bits.forEach((b) => {
+        b.vy += 0.15; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.a += b.va; b.life++;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c;
+        ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2); ctx.restore();
+      });
+      if (bits.length) requestAnimationFrame(frame); else running = false;
+    })();
+  }
+
+  /* ---- wiring ---- */
+  let busy = false;
+  const guard = (fn) => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
+  $('go-1').addEventListener('click', () => audio.start());
+  $('skip').addEventListener('click', () => audio.start());
+  $('go-1').addEventListener('click', guard(playSole));
+  $('go-2').addEventListener('click', guard(playFact));
+  $('go-fact').addEventListener('click', guard(playFact));
+  $('go-3').addEventListener('click', renderFinal);
+  $('skip').addEventListener('click', renderFinal);
+  $('replay').addEventListener('click', () => { factIndex = 0; $('torches').classList.remove('snuffed'); show('s-open'); });
+
+  load().catch((err) => {
+    console.error(err);
+    $('go-1').disabled = true;
+    $('open-kicker').textContent = 'Could not load the league data. Try refreshing.';
+  });
+})();
+</script>
+</body>
+</html>

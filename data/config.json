@@ -162,7 +162,8 @@
     "episodeRecaps": true,
     "castPhotos": true,
     "pickSubmission": false,
-    "welcome": true
+    "welcome": true,
+    "winnerReveal": true
   },
   "seasons": {
     "51": {

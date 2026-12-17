@@ -204,6 +204,15 @@ function renderHero() {
   $('#hero-title').innerHTML = `Survivor <em>${season.season}</em> League`;
   $('#hero-sub').textContent = season.subtitle || site.tagline;
   document.title = `${site.title} · Survivor ${season.season}`;
+
+  // Finale: features.winnerReveal puts a big button under the title that opens
+  // winner.html. Flip it on once the finale results are built.
+  if (state.config.features.winnerReveal && !$('#winner-link')) {
+    const link = el('a', 'hero__winner', 'The tribe has spoken. See the winners');
+    link.id = 'winner-link';
+    link.href = 'winner.html';
+    $('#hero-sub').after(link);
+  }
 }
 
 /* ----------------------------------------------------------- countdown --- */
