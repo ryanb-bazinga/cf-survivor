@@ -285,6 +285,7 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     const config = await (await fetch('data/config.json', { cache: 'no-store' })).json();
     const num = config.currentSeason;
     const season = await (await fetch(`data/season${num}.json`, { cache: 'no-store' })).json();
+    try { localStorage.setItem(`cf-reveal-seen-${num}`, '1'); } catch (e) { /* private mode */ }
     const params = new URLSearchParams(location.search);
 
     const finale = season.episodes[season.episodes.length - 1];

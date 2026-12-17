@@ -142,6 +142,13 @@ async function boot() {
 
   try {
     state.config = await loadJSON('data/config.json');
+    // Finale: first visit on each device opens the winner reveal. winner.html
+    // marks it seen, so "Back to the league site" lands here normally.
+    if (state.config.features.winnerReveal && !wantSeason && !through &&
+        !localStorage.getItem(`cf-reveal-seen-${state.config.currentSeason}`)) {
+      location.replace('winner.html');
+      return;
+    }
     if (wantSeason) state.config.currentSeason = Number(wantSeason);
     state.season = await loadJSON(`data/season${state.config.currentSeason}.json`);
     if (through) rewindSeason(state.season, through);
