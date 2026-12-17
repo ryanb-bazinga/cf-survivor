@@ -86,13 +86,6 @@ h1, h2, h3 { font-family: var(--cond); text-transform: uppercase; letter-spacing
 .btn--ghost { background: transparent; color: var(--sand-dim); box-shadow: none; border: 1px solid var(--line); font-size: 1rem; padding: 10px 22px; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
 
-.suspense { font-family: var(--cond); font-size: clamp(1.6rem, 5vw, 2.6rem); text-transform: uppercase; letter-spacing: .08em; color: var(--sand-dim); min-height: 1.3em; }
-.dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
-@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
-
-.reveal { opacity: 0; transform: scale(.85); }
-.reveal.go { animation: pop .9s cubic-bezier(.2, 1.4, .4, 1) forwards; }
-@keyframes pop { to { opacity: 1; transform: scale(1); } }
 .fade { opacity: 0; transform: translateY(12px); transition: opacity .6s, transform .6s; }
 .fade.go { opacity: 1; transform: none; }
 
@@ -144,10 +137,16 @@ tr.top td { color: var(--gold); font-weight: 600; }
   text-transform: uppercase; font-size: .85rem; background: rgba(16,36,32,.85); color: var(--sand-dim);
   border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
 .sound[aria-pressed="false"] { color: var(--sand-faint); text-decoration: line-through; }
+.stage { transition: opacity .5s ease; }
+.stage.leaving { opacity: 0; }
+.seq { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+.seq--pop { transform: scale(.92); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, 1.2, .4, 1); }
+.seq.go { opacity: 1; transform: none; }
+.fact-title { color: var(--sand); }
 canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 @media (prefers-reduced-motion: reduce) {
-  .torch::before, .dots::after { animation: none; }
-  .reveal, .reveal.go { animation: none; opacity: 1; transform: none; }
+  .torch::before { animation: none; }
+  .seq, .seq--pop { transition: opacity .3s; transform: none; }
 }
 </style>
 </head>
@@ -155,7 +154,8 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
 
 <div class="preview-bar" id="preview-bar" hidden></div>
 <canvas id="confetti"></canvas>
-<button class="sound" id="sound" type="button" aria-pressed="true" title="Sound on or off">Sound on</button>
+<audio id="music" src="assets/audio/finale.mp3" loop preload="auto"></audio>
+<button class="sound" id="sound" hidden type="button" aria-pressed="true" title="Sound on or off">Sound on</button>
 
 <!-- 1. Opening -->
 <section class="stage" id="s-open">
@@ -169,39 +169,32 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
 
 <!-- 2. Sole Survivor -->
 <section class="stage" id="s-sole" hidden>
-  <span class="kicker">The jury has voted</span>
-  <p class="suspense" id="sole-suspense"></p>
-  <div class="reveal" id="sole-reveal">
-    <img class="portrait" id="sole-photo" alt="">
-    <h2 class="name" id="sole-name"></h2>
-    <p class="sub" id="sole-sub"></p>
-  </div>
-  <div class="row fade" id="sole-next"><button class="btn" id="go-2">Before the champion, a look back</button></div>
+  <span class="kicker seq" id="sole-kicker">The jury has voted</span>
+  <h2 class="fact-title seq" id="sole-title"></h2>
+  <img class="portrait seq seq--pop" id="sole-photo" alt="">
+  <h2 class="name seq seq--pop" id="sole-name"></h2>
+  <p class="sub seq" id="sole-sub"></p>
+  <div class="row seq" id="sole-next"><button class="btn" id="go-2">Before the champion, a look back</button></div>
 </section>
 
 <!-- 2b. Fun facts and Hall of Fame, one slide at a time -->
 <section class="stage" id="s-fact" hidden>
-  <span class="kicker" id="fact-kicker"></span>
-  <p class="suspense" id="fact-suspense"></p>
-  <div class="reveal" id="fact-reveal">
-    <img class="portrait portrait--sm" id="fact-photo" alt="" hidden>
-    <h2 class="fact-title" id="fact-title"></h2>
-    <div class="fact-names" id="fact-names"></div>
-    <p class="sub" id="fact-sub"></p>
-  </div>
-  <div class="row fade" id="fact-next"><button class="btn" id="go-fact">Next</button></div>
+  <span class="kicker seq" id="fact-kicker"></span>
+  <h2 class="fact-title seq" id="fact-title"></h2>
+  <img class="portrait portrait--sm seq seq--pop" id="fact-photo" alt="" hidden>
+  <div class="fact-names seq seq--pop" id="fact-names"></div>
+  <p class="sub seq" id="fact-sub"></p>
+  <div class="row seq" id="fact-next"><button class="btn" id="go-fact">Next</button></div>
 </section>
 
 <!-- 3. League champion -->
 <section class="stage" id="s-champ" hidden>
-  <span class="kicker">Survivor <span class="season-num"></span> League Champion</span>
-  <p class="suspense" id="champ-suspense"></p>
-  <div class="reveal" id="champ-reveal">
-    <h2 class="champ" id="champ-name"></h2>
-    <p class="sub" id="champ-sub"></p>
-    <div class="champ-picks" id="champ-picks"></div>
-  </div>
-  <div class="row fade" id="champ-next"><button class="btn" id="go-3">Final standings</button></div>
+  <span class="kicker seq" id="champ-kicker"></span>
+  <h2 class="fact-title seq" id="champ-title"></h2>
+  <h2 class="champ seq seq--pop" id="champ-name"></h2>
+  <p class="sub seq" id="champ-sub"></p>
+  <div class="champ-picks seq" id="champ-picks"></div>
+  <div class="row seq" id="champ-next"><button class="btn" id="go-3">Final standings</button></div>
 </section>
 
 <!-- 4. Final standings -->
@@ -381,39 +374,46 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
       `real results fill in after the finale build. Try another winner:<div class="picks">${links}</div>`;
   }
 
-  function show(id) {
-    ['s-open', 's-sole', 's-fact', 's-champ', 's-final'].forEach((s) => { $(s).hidden = s !== id; });
+  const STAGES = ['s-open', 's-sole', 's-fact', 's-champ', 's-final'];
+  async function show(id) {
+    const current = STAGES.find((s) => !$(s).hidden);
+    if (current && current !== id) {
+      $(current).classList.add('leaving');
+      await pause(500);
+      $(current).classList.remove('leaving');
+    }
+    STAGES.forEach((s) => { $(s).hidden = s !== id; });
+    $(id).querySelectorAll('.seq').forEach((n) => n.classList.remove('go'));
     window.scrollTo(0, 0);
+    await pause(150);
   }
-
-  async function typeText(el, text, ms) {
-    el.innerHTML = `${esc(text)}<span class="dots"></span>`;
-    audio.roll(reduced ? 0.15 : ms / 1000);
-    await pause(ms);
-    audio.hit();
-    el.textContent = '';
+  // Fade one or more elements in, then hold for `hold` ms.
+  async function reveal(ids, hold) {
+    [].concat(ids).forEach((id) => { if (!$(id).hidden) $(id).classList.add('go'); });
+    await pause(hold);
   }
 
   /* ---- stage 2: Sole Survivor ---- */
   async function playSole() {
     $('torches').classList.add('snuffed');
-    await pause(700);
-    show('s-sole');
+    await pause(900);
+    await show('s-sole');
     const { sole, drafters } = data;
+    $('sole-title').textContent = `The Sole Survivor of Survivor ${data.season.season}`;
     $('sole-photo').src = sole.photo_full || sole.photo || 'assets/img/season-logo.png';
     $('sole-photo').alt = sole.name;
     $('sole-name').textContent = sole.name;
     const n = drafters.length;
-    $('sole-sub').innerHTML = `Sole Survivor of Survivor ${data.season.season}. ` +
-      (n ? `<b>+${WIN_POINTS}</b> for the ${n === 1 ? 'one player' : `${n} players`} who drafted them.`
-         : 'Nobody in the league drafted them.');
-    ['sole-reveal', 'sole-next'].forEach((id) => $(id).classList.remove('go'));
-    await typeText($('sole-suspense'), 'The winner of Survivor', 2200);
-    $('sole-reveal').classList.add('go');
+    $('sole-sub').innerHTML = n
+      ? `<b>+${WIN_POINTS}</b> for the ${n === 1 ? 'one player' : `${n} players`} who drafted them.`
+      : 'Nobody in the league drafted them.';
+    await reveal('sole-kicker', 1200);
+    await reveal('sole-title', 2200);          // let the category land
+    await reveal(['sole-photo', 'sole-name'], 0);
     burst(140);
-    audio.chord([0, 4, 7]);
-    await pause(1200);
-    $('sole-next').classList.add('go');
+    await pause(1600);
+    await reveal('sole-sub', 1000);
+    await reveal('sole-next', 0);
   }
 
   /* ---- stage 2b: fun facts, one per click ---- */
@@ -422,27 +422,28 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     const f = data.facts[factIndex];
     if (!f) { factIndex = 0; return playChamp(); }
     factIndex += 1;
-    show('s-fact');
-    ['fact-reveal', 'fact-next'].forEach((id) => $(id).classList.remove('go'));
-    $('fact-kicker').textContent = f.kicker;
+    await show('s-fact');
+    $('fact-kicker').textContent = f.suspense || f.kicker;
     $('fact-title').textContent = f.title;
     $('fact-names').innerHTML = f.html || f.names || '';
     $('fact-sub').textContent = f.sub || '';
     $('fact-photo').hidden = !f.photo;
     if (f.photo) $('fact-photo').src = f.photo;
     $('go-fact').textContent = factIndex < data.facts.length ? 'Next' : 'Now, the league champion';
-    await typeText($('fact-suspense'), f.suspense, 1300);
-    $('fact-reveal').classList.add('go');
-    await pause(700);
-    $('fact-next').classList.add('go');
+    await reveal('fact-kicker', 500);
+    await reveal('fact-title', 1800);          // category first, a beat to read it
+    await reveal(['fact-photo', 'fact-names'], 1300);
+    await reveal('fact-sub', 800);
+    await reveal('fact-next', 0);
   }
 
   /* ---- stage 3: league champion ---- */
   async function playChamp() {
-    show('s-champ');
+    await show('s-champ');
     const { champs, sole } = data;
-    ['champ-reveal', 'champ-next'].forEach((id) => $(id).classList.remove('go'));
     const tie = champs.length > 1;
+    $('champ-kicker').textContent = `After ${data.season.episodes.length} episodes`;
+    $('champ-title').textContent = `Your Survivor ${data.season.season} League Champion`;
     $('champ-name').textContent = champs.map((c) => c.name).join(' & ');
     $('champ-sub').innerHTML = tie
       ? `Tied at <b>${fmt(champs[0].total)}</b> points. Per league rules it goes to a fire-making showdown.`
@@ -450,18 +451,18 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
           ? `Won by ${fmt(champs[0].total - data.players[1].total)}.` : ''}`;
     $('champ-picks').innerHTML = champs[0].picks
       .map((p) => `<span class="chip${p === sole.name ? ' chip--win' : ''}">${esc(p)}</span>`).join('');
-    await typeText($('champ-suspense'), `After ${data.season.episodes.length} episodes`, 1500);
-    await typeText($('champ-suspense'), 'Your champion is', 2000);
-    $('champ-reveal').classList.add('go');
+    await reveal('champ-kicker', 1400);
+    await reveal('champ-title', 2800);         // longest pause of the night
+    await reveal('champ-name', 0);
     rain(5000);
-    audio.chord([0, 4, 7, 12], true);
-    await pause(1400);
-    $('champ-next').classList.add('go');
+    await pause(1800);
+    await reveal(['champ-sub', 'champ-picks'], 1000);
+    await reveal('champ-next', 0);
   }
 
   /* ---- stage 4: final standings ---- */
-  function renderFinal() {
-    show('s-final');
+  async function renderFinal() {
+    await show('s-final');
     const { players, sole, preview } = data;
     const order = [1, 0, 2]; // 2nd, 1st, 3rd
     $('podium').innerHTML = order.map((i) => players[i]).filter(Boolean).map((p) =>
@@ -477,110 +478,40 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
       : `${sole.name} won Survivor ${data.season.season}. Ties for first are settled by fire, per the league rules.`;
   }
 
-  /* ---- music: tribal drums synthesized with Web Audio, no audio files ----
-     Starts on the first button press (browsers block sound before a click).
-     A steady drum groove under a low drone, a roll under every suspense
-     line, a boom on each reveal, and a bright chord for the two winners. */
-  const audio = (() => {
-    let ctx = null; let master = null; let timer = null; let step = 0; let next = 0;
-    let on = localStorage.getItem('cf-winner-sound') !== 'off';
-    const BPM = 96; const sixteenth = 60 / BPM / 4;
-    // 16-step groove: L = low tom, H = high tom, s = shaker
-    const low  = [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0];
-    const high = [0,0,0,0, 1,0,0,0, 0,0,0,1, 1,0,1,0];
-    const shk  = [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1];
-    let noiseBuf = null;
-
-    function tom(t, f, dur, vol) {
-      const o = ctx.createOscillator(); const g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f * 1.6, t);
-      o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
-      g.gain.setValueAtTime(vol, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.05);
-    }
-    function noise(t, dur, vol, freq) {
-      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
-      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 6000;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + dur + 0.05);
-    }
-    function schedule() {
-      while (next < ctx.currentTime + 0.12) {
-        const i = step % 16;
-        if (low[i]) tom(next, 70, 0.45, 0.55);
-        if (high[i]) tom(next, 140, 0.25, 0.3);
-        if (shk[i]) noise(next, 0.05, i % 4 ? 0.04 : 0.07);
-        next += sixteenth; step += 1;
-      }
-    }
-    function drone() {
-      [55, 82.4].forEach((f) => {
-        const o = ctx.createOscillator(); const lp = ctx.createBiquadFilter(); const g = ctx.createGain();
-        o.type = 'sawtooth'; o.frequency.value = f;
-        lp.type = 'lowpass'; lp.frequency.value = 260;
-        g.gain.value = 0.035;
-        o.connect(lp).connect(g).connect(master); o.start();
-      });
-    }
-    return {
-      start() {
-        if (ctx) return;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        ctx = new AC();
-        master = ctx.createGain(); master.gain.value = on ? 0.8 : 0;
-        const comp = ctx.createDynamicsCompressor(); master.connect(comp).connect(ctx.destination);
-        noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-        const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        drone();
-        next = ctx.currentTime + 0.1; timer = setInterval(schedule, 25);
-      },
-      roll(sec) {
-        if (!ctx) return;
-        const t0 = ctx.currentTime; const n = Math.floor(sec * 14);
-        for (let i = 0; i < n; i++) {
-          const k = i / Math.max(n, 1);
-          tom(t0 + i * (sec / Math.max(n, 1)), 110 + 40 * k, 0.12, 0.08 + 0.3 * k);
-        }
-      },
-      hit() {
-        if (!ctx) return;
-        const t = ctx.currentTime;
-        tom(t, 48, 1.6, 0.9); noise(t, 0.9, 0.25, 3000);
-      },
-      chord(semis, big) {
-        if (!ctx) return;
-        const t = ctx.currentTime + 0.05;
-        semis.forEach((n, i) => {
-          const o = ctx.createOscillator(); const g = ctx.createGain();
-          o.type = 'triangle'; o.frequency.value = 261.6 * Math.pow(2, n / 12);
-          const at = t + i * (big ? 0.12 : 0.08);
-          g.gain.setValueAtTime(0.0001, at);
-          g.gain.exponentialRampToValueAtTime(0.12, at + 0.05);
-          g.gain.exponentialRampToValueAtTime(0.001, at + (big ? 3 : 1.8));
-          o.connect(g).connect(master); o.start(at); o.stop(at + 3.2);
-        });
-      },
-      toggle() {
-        on = !on;
-        localStorage.setItem('cf-winner-sound', on ? 'on' : 'off');
-        if (master) master.gain.setTargetAtTime(on ? 0.8 : 0, ctx.currentTime, 0.05);
-        if (on) this.start();
-        return on;
-      },
-      get on() { return on; },
-    };
-  })();
+  /* ---- music: plays assets/audio/finale.mp3 if it exists ----
+     Starts on the first button press (browsers block sound before a click)
+     and fades in. If the file is missing the Sound button stays hidden. */
+  const music = $('music');
   const soundBtn = $('sound');
+  let soundOn = localStorage.getItem('cf-winner-sound') !== 'off';
   const paintSound = () => {
-    soundBtn.textContent = audio.on ? 'Sound on' : 'Sound off';
-    soundBtn.setAttribute('aria-pressed', String(audio.on));
+    soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
   };
-  paintSound();
-  soundBtn.addEventListener('click', () => { audio.toggle(); paintSound(); });
+  const showSound = () => { soundBtn.hidden = false; paintSound(); };
+  if (music.readyState >= 2) showSound(); else music.addEventListener('loadeddata', showSound, { once: true });
+  music.addEventListener('error', () => { soundBtn.hidden = true; });
+  function fadeTo(target, ms) {
+    const start = music.volume; const t0 = performance.now();
+    (function tick(now) {
+      const k = Math.min(1, (now - t0) / ms);
+      music.volume = start + (target - start) * k;
+      if (k < 1) requestAnimationFrame(tick); else if (!target) music.pause();
+    })(t0);
+  }
+  const audio = {
+    start() {
+      if (!soundOn || !music.paused || music.error) return;
+      music.volume = 0;
+      music.play().then(() => fadeTo(0.7, 2500)).catch(() => {});
+    },
+  };
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    localStorage.setItem('cf-winner-sound', soundOn ? 'on' : 'off');
+    paintSound();
+    if (soundOn) audio.start(); else fadeTo(0, 400);
+  });
 
   /* ---- confetti (no library) ---- */
   const canvas = $('confetti');
