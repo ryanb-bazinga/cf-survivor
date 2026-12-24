@@ -1,0 +1,46 @@
+{
+  "root": "~/Library/Mobile Documents/com~apple~CloudDocs/The Vault/01a_Claude Code Personal/15 Survivor League",
+  "season": null,
+  "fonts_dir": "HQ/wallprints",
+  "site_url": "https://ryanb-bazinga.github.io/cf-survivor/",
+  "league_name": "CF Survivor Fantasy Draft",
+  "seasons": {
+    "51": {
+      "logo": "Season 51/Graphics/US_S51_logo.png",
+      "photos": "Season 51/Graphics/Survivor Pictures",
+      "photo_keys": {"Thien An Nguyen": "TheinAnNguyen"},
+      "cards": [
+        "AALIYAH|AALIYAH|PUGLIA|Toka|Aaliyah Puglia",
+        "ALEXIS|ALEXIS|LEVINE|Savu|Alexis Levine",
+        "ANA|ANA|SANI|Savu|Ana Sani",
+        "JELLY|ANGELICA \"JELLY\"|LOBLACK|Toka|Angelica Jelly Loblack",
+        "BRADY|BRADY|BOOKER|Toka|Brady Booker",
+        "CARTER|CARTER|KRULL|Savu|Carter Krull",
+        "CRISTIAN|CRISTIAN|CHAVEZ|Savu|Cristian Chavez",
+        "KILBY|DANNY|KILBY|Toka|Danny Kilby",
+        "DEVIN|DEVIN|WAY|Toka|Devin Way",
+        "ERIC|ERIC|MACKSOUD|Savu|Eric Macksoud",
+        "JENNA|JENNA|DOORE|Toka|Jenna Doore",
+        "KRISTIN|KRISTIN|FLICKINGER|Savu|Kristin Flickinger",
+        "LEWIS|LEWIS|KELLY|Toka|Lewis Kelly",
+        "LINNEA|LINNEA|CAPOBIANCO|Savu|Linnea Capobianco",
+        "MAGGIE|MAGGIE|NESTOR|Toka|Maggie Nestor",
+        "MIKE|MIKE|PINSKY|Toka|Mike Pinsky",
+        "ORI|ORI|JEAN-CHARLES|Savu|Ori Jean-Charles",
+        "PATT|PATT|CANNADAY|Toka|Patt Cannaday",
+        "ROB|ROB|ANTONSON|Savu|Rob Antonson",
+        "SHARONDA|SHARONDA|COX|Savu|Sharonda Cox",
+        "THIEN AN|THIEN AN|NGUYEN|Toka|Thien An Nguyen"
+      ],
+      "notes": {"9": {"voted_out": "Merged, lost coin flip"}},
+      "wall_headers": ["Savu", "Toka", "JURY"],
+      "final": {
+        "sole_note": "Jury vote 9-0-0 · +6 to her drafters",
+        "out_note": "Mike voted out · Devin beat Jelly at fire",
+        "footer": "Congrats, Victoria. Thanks for playing, everyone. See you in Season 52.",
+        "qr_title": "Scan for the winner reveal",
+        "qr_sub": "recaps, standings, Hall of Fame"
+      }
+    }
+  }
+}

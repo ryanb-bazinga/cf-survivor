@@ -1,17 +1,16 @@
-"""CF Survivor 51 wall badges for Cricut Print Then Cut.
+"""CF Survivor wall badges for Cricut Print Then Cut.
 
 Each badge is a 3in circle (scale down in Design Space). Run:
-    python3 badges.py            -> one PDF per badge in out/ plus sheet.pdf
-Then pdftocairo -png -transp -r 300 makes the PNGs Cricut wants.
+    python3 tools/wallprints/badges.py [--season NN] [--out DIR]
+It writes one PDF and one 300 dpi transparent PNG per badge into Season NN/Badges,
+plus "Badge Preview Sheet.pdf". The PNGs are what Cricut wants.
 Add a new badge by writing an icon function and a line in BADGES.
 """
 import math, os
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-pdfmetrics.registerFont(TTFont('Extenda', os.path.join(HERE, 'extenda_u.ttf')))
+import common
 
 S = 216                     # 3 inches
 C = S / 2
@@ -226,15 +225,29 @@ def badge(c, label, cat, icon, ox=0, oy=0):
     c.restoreState()
 
 if __name__ == '__main__':
-    os.makedirs('out', exist_ok=True)
+    SEASON, _ = common.season_from_args('CF Survivor wall badges (Cricut Print Then Cut).')
+    common.register_fonts(SEASON, ('Extenda',))
+    out = SEASON.out if SEASON.out != SEASON.folder else os.path.join(SEASON.folder, 'Badges')
+    os.makedirs(out, exist_ok=True)
+    try:
+        import pypdfium2
+    except ImportError:
+        pypdfium2 = None
+        print('pypdfium2 is not installed, so PDFs only (no PNGs). See README.md for setup.')
     for stem, label, cat, icon in BADGES:
-        c = canvas.Canvas(f'out/{stem}.pdf', pagesize=(S, S))
+        pdf = os.path.join(out, f'{stem}.pdf')
+        c = canvas.Canvas(pdf, pagesize=(S, S))
         badge(c, label, cat, icon); c.save()
+        if pypdfium2:  # transparent 300 dpi PNG for Cricut
+            page = pypdfium2.PdfDocument(pdf)[0]
+            img = page.render(scale=300 / 72 - 1e-6, fill_color=(0, 0, 0, 0)).to_pil()  # 900 px, not 901
+            img.save(os.path.join(out, f'{stem}.png'))
     # preview sheet, 5 across on letter
     sc = .5; cols = 5
-    c = canvas.Canvas('sheet.pdf', pagesize=(612, 792))
+    c = canvas.Canvas(os.path.join(out, 'Badge Preview Sheet.pdf'), pagesize=(612, 792))
     for i, (stem, label, cat, icon) in enumerate(BADGES):
         c.saveState()
         c.translate(36 + (i % cols) * 110, 792 - 150 - (i // cols) * 120); c.scale(sc, sc)
         badge(c, label, cat, icon); c.restoreState()
     c.save()
+    print('wrote', len(BADGES), 'badges to', out)

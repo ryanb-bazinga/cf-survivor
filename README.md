@@ -23,6 +23,7 @@ data/recaps51.json      written episode recaps
 data/bios51.json        cast bios
 build.py                reads a tracking workbook, writes a season JSON
 make_share_assets.py    regenerates the share card and home screen icons
+tools/wallprints/       11x17 wall prints, cast cards, badges (see its README)
 ```
 
 ## Updating after an episode
