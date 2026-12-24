@@ -30,13 +30,13 @@ except ImportError:
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 
-# Default location of the season folders. Override with --root.
+# Default location of the season folders (the league's home since 2026-12-23).
+# Override with --root.
 DEFAULT_ROOT = os.path.expanduser(
-    "~/Library/CloudStorage/OneDrive-CornerstoneFellowshipofLivermoreCalifornia/"
-    "CF Work Files/11_CLAUDE-Workspace/Survivor"
+    "~/Library/Mobile Documents/com~apple~CloudDocs/The Vault/"
+    "01a_Claude Code Personal/15 Survivor League"
 )
-# On the Cowork device bridge the same folder is mounted here.
-FALLBACK_ROOTS = [os.path.expanduser("~/mnt/Survivor")]
+FALLBACK_ROOTS = []
 
 SEASONS = [48, 49, 50, 51]
 

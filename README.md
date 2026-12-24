@@ -38,7 +38,7 @@ make_share_assets.py    regenerates the share card and home screen icons
 
 3. Commit and push. GitHub Pages redeploys on its own within a minute.
 
-`build.py` looks for the workbooks in the CF OneDrive Survivor folder by
+`build.py` looks for the workbooks in the Vault `15 Survivor League` folder by
 default. Point it somewhere else with `--root` or `--workbook`.
 
 ## Turning sections on and off
