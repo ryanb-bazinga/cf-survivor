@@ -283,10 +283,11 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
 
   async function load() {
     const config = await (await fetch('data/config.json', { cache: 'no-store' })).json();
-    const num = config.currentSeason;
+    const params = new URLSearchParams(location.search);
+    // ?season=51 replays a past finale (linked from Past Seasons).
+    const num = Number(params.get('season')) || config.currentSeason;
     const season = await (await fetch(`data/season${num}.json`, { cache: 'no-store' })).json();
     try { localStorage.setItem(`cf-reveal-seen-${num}`, '1'); } catch (e) { /* private mode */ }
-    const params = new URLSearchParams(location.search);
 
     const finale = season.episodes[season.episodes.length - 1];
     const finaleLabel = finale.label;
@@ -321,7 +322,7 @@ canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
     const drafters = players.filter((p) => p.picks.includes(sole.name));
 
     document.querySelectorAll('.season-num').forEach((n) => { n.textContent = season.season; });
-    const archives = await Promise.all((config.archiveSeasons || []).map((n) =>
+    const archives = await Promise.all((config.archiveSeasons || []).filter((n) => n < num).map((n) =>
       fetch(`data/season${n}.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null)));
     data = { season, sole, players, champs, drafters, preview, config };
     data.facts = buildFacts(season, players, archives.filter(Boolean), config);

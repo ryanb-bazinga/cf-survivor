@@ -1965,6 +1965,13 @@ function renderPastSeasons() {
       card.appendChild(block);
     }
 
+    // Seasons with a finale reveal page (config revealPage) get a replay link.
+    if (cfg.revealPage) {
+      const link = el('a', 'season-card__reveal', 'Replay the finale reveal');
+      link.href = `winner.html?season=${season.season}`;
+      card.appendChild(link);
+    }
+
     grid.appendChild(card);
   });
 }
