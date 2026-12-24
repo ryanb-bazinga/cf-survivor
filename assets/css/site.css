@@ -1406,6 +1406,13 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.028); }
 
 .season-card__vote { font-size: 0.81rem; color: var(--sand-faint); margin-top: 2px; }
 
+.season-card__reveal {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
 .season-card__owned {
   font-size: 0.81rem;
   color: var(--cyan);

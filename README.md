@@ -23,6 +23,7 @@ data/recaps51.json      written episode recaps
 data/bios51.json        cast bios
 build.py                reads a tracking workbook, writes a season JSON
 make_share_assets.py    regenerates the share card and home screen icons
+tools/wallprints/       11x17 wall prints, cast cards, badges (see its README)
 ```
 
 ## Updating after an episode
@@ -38,7 +39,7 @@ make_share_assets.py    regenerates the share card and home screen icons
 
 3. Commit and push. GitHub Pages redeploys on its own within a minute.
 
-`build.py` looks for the workbooks in the CF OneDrive Survivor folder by
+`build.py` looks for the workbooks in the Vault `15 Survivor League` folder by
 default. Point it somewhere else with `--root` or `--workbook`.
 
 ## Turning sections on and off
@@ -59,6 +60,7 @@ that section disappears from the navigation without touching any code.
 | `bootOrder` | Who is left and who has gone out, above the cast grid |
 | `pickSubmission` | Make Picks tab and the draft form |
 | `welcome` | Welcome tab |
+| `winnerReveal` | Finale: first visit opens `winner.html`, plus a button under the title. Turn on after the finale build, off when the next season starts. |
 
 Every flag in the block is wired to something. If you add a new one, wire it
 up in `app.js` at the same time, otherwise it sits in config doing nothing and
@@ -100,6 +102,10 @@ Run it once a season, after dropping in the new season logo. Then bump the
 `?v=` number on the `og:image` and `twitter:image` tags in `index.html`.
 Teams and iMessage cache preview images hard, and the version number is what
 forces them to fetch the new one.
+
+## Replaying a past finale
+
+A season with `"revealPage": true` in `config.json` gets a "Replay the finale reveal" link on its Past Seasons card. It opens `winner.html?season=NN`. The link shows once that season is in `archiveSeasons`.
 
 ## Adding a new season
 

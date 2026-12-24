@@ -163,12 +163,13 @@
     "castPhotos": true,
     "pickSubmission": false,
     "welcome": true,
-    "winnerReveal": true
+    "winnerReveal": false
   },
   "seasons": {
     "51": {
       "name": "Survivor 51",
       "subtitle": "Outwit. Outplay. Outlast.",
+      "revealPage": true,
       "tribes": [
         {
           "name": "Savu",
